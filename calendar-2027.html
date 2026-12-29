@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 年曆｜香港假期與農曆</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --public: #dc2626;
+      --public-light: #fef2f2;
+      --public-border: #fecaca;
+      --festival: #2563eb;
+      --festival-light: #eff6ff;
+      --festival-border: #bfdbfe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); }
+    .back {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 20;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    header {
+      background: linear-gradient(135deg, #134e4a, var(--primary));
+      color: #fff;
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-top: 0.9rem;
+    }
+    header p {
+      max-width: 680px;
+      margin: 0.9rem auto 0;
+      color: #ccfbf1;
+      font-size: 1.02rem;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .stat .label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      margin: 0 0 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .swatch.public { background: var(--public-light); border-color: var(--public-border); }
+    .swatch.festival { background: var(--festival-light); border-color: var(--festival-border); }
+    .swatch.sunday { background: #f8fafc; }
+    .months {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .month {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.8rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .month h3 {
+      font-size: 1rem;
+      margin-bottom: 0.55rem;
+    }
+    .month h3 span {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+    .weekdays, .days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .weekdays span {
+      text-align: center;
+      font-size: 0.62rem;
+      color: var(--muted);
+      padding: 0.15rem 0;
+    }
+    .day {
+      min-height: 62px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .day .num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .day .lunar {
+      font-size: 0.56rem;
+      color: var(--muted);
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .day .badge {
+      align-self: flex-start;
+      font-size: 0.5rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 999px;
+      margin-top: auto;
+    }
+    .day.public { background: var(--public-light); border-color: var(--public-border); }
+    .day.public .badge { background: var(--public); color: #fff; }
+    .day.festival { background: var(--festival-light); border-color: var(--festival-border); }
+    .day.festival .badge { background: var(--festival); color: #fff; }
+    .day.sunday { background: #f8fafc; }
+    .day.sunday .num { color: #64748b; }
+    .day.empty {
+      border-color: transparent;
+      background: transparent;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 2rem 0 0.75rem;
+    }
+    .section-head h2 {
+      font-size: 1.35rem;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fbff; }
+    td.date, td.wd { white-space: nowrap; }
+    td.type { white-space: nowrap; }
+    .note {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      color: #115e59;
+      font-size: 0.9rem;
+    }
+    .note strong { color: #134e4a; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    @media (max-width: 1100px) {
+      .months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .day { min-height: 54px; }
+      .day .lunar { font-size: 0.5rem; }
+    }
+    @media (max-width: 560px) {
+      .months { grid-template-columns: 1fr; }
+      .day { min-height: 50px; }
+      .day .lunar { font-size: 0.52rem; }
+      .day .badge { font-size: 0.45rem; padding: 1px 3px; }
+      table { font-size: 0.85rem; }
+    }
+    @media print {
+      .back, .legend { display: none; }
+      body { background: #fff; }
+      .month, .table-wrap { box-shadow: none; }
+      .months { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← 工具入口</a>
+
+  <header>
+    <span class="eyebrow">2027 Calendar</span>
+    <h1>2027 年曆</h1>
+    <p>香港假期與農曆日期：12 個月、365 天，為每一天都列出農曆。</p>
+  </header>
+
+  <main>
+    <div class="summary">
+      <div class="stat">
+        <span class="label">2027 年天數</span>
+        <strong>365</strong>
+      </div>
+      <div class="stat">
+        <span class="label">星期日（亦為公共假期）</span>
+        <strong>52</strong>
+      </div>
+      <div class="stat">
+        <span class="label">指定法定假期（不含星期日）</span>
+        <strong>17</strong>
+      </div>
+      <div class="stat">
+        <span class="label">公共假期天數合計</span>
+        <strong>69</strong>
+      </div>
+    </div>
+
+    <div class="legend" aria-label="圖例">
+      <span class="legend-item"><span class="swatch public"></span> 香港法定假期</span>
+      <span class="legend-item"><span class="swatch festival"></span> 農曆節日（非法定假期）</span>
+      <span class="legend-item"><span class="swatch sunday"></span> 星期日（亦屬公共假期）</span>
+      <span class="legend-item">2027 年沒有閏月</span>
+    </div>
+
+    <div class="months">
+
+      <section class="month" aria-labelledby="month-1">
+        <h3 id="month-1">1 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        
+        
+        <div class="day public" title="2027-01-01｜星期五｜十一月廿四｜New Year&#x27;s Day" aria-label="2027-01-01｜星期五｜十一月廿四｜New Year&#x27;s Day"><span class="num">1</span><span class="lunar">十一月廿四</span><span class="badge">假</span></div>
+        <div class="day" title="2027-01-02｜星期六｜十一月廿五" aria-label="2027-01-02｜星期六｜十一月廿五"><span class="num">2</span><span class="lunar">十一月廿五</span></div>
+        <div class="day sunday" title="2027-01-03｜星期日｜十一月廿六｜Sunday" aria-label="2027-01-03｜星期日｜十一月廿六｜Sunday"><span class="num">3</span><span class="lunar">十一月廿六</span></div>
+        <div class="day" title="2027-01-04｜星期一｜十一月廿七" aria-label="2027-01-04｜星期一｜十一月廿七"><span class="num">4</span><span class="lunar">十一月廿七</span></div>
+        <div class="day" title="2027-01-05｜星期二｜十一月廿八" aria-label="2027-01-05｜星期二｜十一月廿八"><span class="num">5</span><span class="lunar">十一月廿八</span></div>
+        <div class="day" title="2027-01-06｜星期三｜十一月廿九" aria-label="2027-01-06｜星期三｜十一月廿九"><span class="num">6</span><span class="lunar">十一月廿九</span></div>
+        <div class="day" title="2027-01-07｜星期四｜十一月三十" aria-label="2027-01-07｜星期四｜十一月三十"><span class="num">7</span><span class="lunar">十一月三十</span></div>
+        <div class="day" title="2027-01-08｜星期五｜十二月初一" aria-label="2027-01-08｜星期五｜十二月初一"><span class="num">8</span><span class="lunar">十二月初一</span></div>
+        <div class="day" title="2027-01-09｜星期六｜十二月初二" aria-label="2027-01-09｜星期六｜十二月初二"><span class="num">9</span><span class="lunar">十二月初二</span></div>
+        <div class="day sunday" title="2027-01-10｜星期日｜十二月初三｜Sunday" aria-label="2027-01-10｜星期日｜十二月初三｜Sunday"><span class="num">10</span><span class="lunar">十二月初三</span></div>
+        <div class="day" title="2027-01-11｜星期一｜十二月初四" aria-label="2027-01-11｜星期一｜十二月初四"><span class="num">11</span><span class="lunar">十二月初四</span></div>
+        <div class="day" title="2027-01-12｜星期二｜十二月初五" aria-label="2027-01-12｜星期二｜十二月初五"><span class="num">12</span><span class="lunar">十二月初五</span></div>
+        <div class="day" title="2027-01-13｜星期三｜十二月初六" aria-label="2027-01-13｜星期三｜十二月初六"><span class="num">13</span><span class="lunar">十二月初六</span></div>
+        <div class="day" title="2027-01-14｜星期四｜十二月初七" aria-label="2027-01-14｜星期四｜十二月初七"><span class="num">14</span><span class="lunar">十二月初七</span></div>
+        <div class="day" title="2027-01-15｜星期五｜十二月初八" aria-label="2027-01-15｜星期五｜十二月初八"><span class="num">15</span><span class="lunar">十二月初八</span></div>
+        <div class="day" title="2027-01-16｜星期六｜十二月初九" aria-label="2027-01-16｜星期六｜十二月初九"><span class="num">16</span><span class="lunar">十二月初九</span></div>
+        <div class="day sunday" title="2027-01-17｜星期日｜十二月初十｜Sunday" aria-label="2027-01-17｜星期日｜十二月初十｜Sunday"><span class="num">17</span><span class="lunar">十二月初十</span></div>
+        <div class="day" title="2027-01-18｜星期一｜十二月十一" aria-label="2027-01-18｜星期一｜十二月十一"><span class="num">18</span><span class="lunar">十二月十一</span></div>
+        <div class="day" title="2027-01-19｜星期二｜十二月十二" aria-label="2027-01-19｜星期二｜十二月十二"><span class="num">19</span><span class="lunar">十二月十二</span></div>
+        <div class="day" title="2027-01-20｜星期三｜十二月十三" aria-label="2027-01-20｜星期三｜十二月十三"><span class="num">20</span><span class="lunar">十二月十三</span></div>
+        <div class="day" title="2027-01-21｜星期四｜十二月十四" aria-label="2027-01-21｜星期四｜十二月十四"><span class="num">21</span><span class="lunar">十二月十四</span></div>
+        <div class="day" title="2027-01-22｜星期五｜十二月十五" aria-label="2027-01-22｜星期五｜十二月十五"><span class="num">22</span><span class="lunar">十二月十五</span></div>
+        <div class="day" title="2027-01-23｜星期六｜十二月十六" aria-label="2027-01-23｜星期六｜十二月十六"><span class="num">23</span><span class="lunar">十二月十六</span></div>
+        <div class="day sunday" title="2027-01-24｜星期日｜十二月十七｜Sunday" aria-label="2027-01-24｜星期日｜十二月十七｜Sunday"><span class="num">24</span><span class="lunar">十二月十七</span></div>
+        <div class="day" title="2027-01-25｜星期一｜十二月十八" aria-label="2027-01-25｜星期一｜十二月十八"><span class="num">25</span><span class="lunar">十二月十八</span></div>
+        <div class="day" title="2027-01-26｜星期二｜十二月十九" aria-label="2027-01-26｜星期二｜十二月十九"><span class="num">26</span><span class="lunar">十二月十九</span></div>
+        <div class="day" title="2027-01-27｜星期三｜十二月二十" aria-label="2027-01-27｜星期三｜十二月二十"><span class="num">27</span><span class="lunar">十二月二十</span></div>
+        <div class="day" title="2027-01-28｜星期四｜十二月廿一" aria-label="2027-01-28｜星期四｜十二月廿一"><span class="num">28</span><span class="lunar">十二月廿一</span></div>
+        <div class="day" title="2027-01-29｜星期五｜十二月廿二" aria-label="2027-01-29｜星期五｜十二月廿二"><span class="num">29</span><span class="lunar">十二月廿二</span></div>
+        <div class="day" title="2027-01-30｜星期六｜十二月廿三" aria-label="2027-01-30｜星期六｜十二月廿三"><span class="num">30</span><span class="lunar">十二月廿三</span></div>
+        <div class="day sunday" title="2027-01-31｜星期日｜十二月廿四｜Sunday" aria-label="2027-01-31｜星期日｜十二月廿四｜Sunday"><span class="num">31</span><span class="lunar">十二月廿四</span></div>
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-2">
+        <h3 id="month-2">2 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        <div class="day" title="2027-02-01｜星期一｜十二月廿五" aria-label="2027-02-01｜星期一｜十二月廿五"><span class="num">1</span><span class="lunar">十二月廿五</span></div>
+        <div class="day" title="2027-02-02｜星期二｜十二月廿六" aria-label="2027-02-02｜星期二｜十二月廿六"><span class="num">2</span><span class="lunar">十二月廿六</span></div>
+        <div class="day" title="2027-02-03｜星期三｜十二月廿七" aria-label="2027-02-03｜星期三｜十二月廿七"><span class="num">3</span><span class="lunar">十二月廿七</span></div>
+        <div class="day" title="2027-02-04｜星期四｜十二月廿八" aria-label="2027-02-04｜星期四｜十二月廿八"><span class="num">4</span><span class="lunar">十二月廿八</span></div>
+        <div class="day" title="2027-02-05｜星期五｜十二月廿九" aria-label="2027-02-05｜星期五｜十二月廿九"><span class="num">5</span><span class="lunar">十二月廿九</span></div>
+        <div class="day public" title="2027-02-06｜星期六｜正月初一｜Lunar New Year&#x27;s Day" aria-label="2027-02-06｜星期六｜正月初一｜Lunar New Year&#x27;s Day"><span class="num">6</span><span class="lunar">正月初一</span><span class="badge">假</span></div>
+        <div class="day sunday" title="2027-02-07｜星期日｜正月初二｜Sunday" aria-label="2027-02-07｜星期日｜正月初二｜Sunday"><span class="num">7</span><span class="lunar">正月初二</span></div>
+        <div class="day public" title="2027-02-08｜星期一｜正月初三｜Third day of Lunar New Year" aria-label="2027-02-08｜星期一｜正月初三｜Third day of Lunar New Year"><span class="num">8</span><span class="lunar">正月初三</span><span class="badge">假</span></div>
+        <div class="day public" title="2027-02-09｜星期二｜正月初四｜Fourth day of Lunar New Year" aria-label="2027-02-09｜星期二｜正月初四｜Fourth day of Lunar New Year"><span class="num">9</span><span class="lunar">正月初四</span><span class="badge">假</span></div>
+        <div class="day" title="2027-02-10｜星期三｜正月初五" aria-label="2027-02-10｜星期三｜正月初五"><span class="num">10</span><span class="lunar">正月初五</span></div>
+        <div class="day" title="2027-02-11｜星期四｜正月初六" aria-label="2027-02-11｜星期四｜正月初六"><span class="num">11</span><span class="lunar">正月初六</span></div>
+        <div class="day" title="2027-02-12｜星期五｜正月初七" aria-label="2027-02-12｜星期五｜正月初七"><span class="num">12</span><span class="lunar">正月初七</span></div>
+        <div class="day" title="2027-02-13｜星期六｜正月初八" aria-label="2027-02-13｜星期六｜正月初八"><span class="num">13</span><span class="lunar">正月初八</span></div>
+        <div class="day sunday" title="2027-02-14｜星期日｜正月初九｜Sunday" aria-label="2027-02-14｜星期日｜正月初九｜Sunday"><span class="num">14</span><span class="lunar">正月初九</span></div>
+        <div class="day" title="2027-02-15｜星期一｜正月初十" aria-label="2027-02-15｜星期一｜正月初十"><span class="num">15</span><span class="lunar">正月初十</span></div>
+        <div class="day" title="2027-02-16｜星期二｜正月十一" aria-label="2027-02-16｜星期二｜正月十一"><span class="num">16</span><span class="lunar">正月十一</span></div>
+        <div class="day" title="2027-02-17｜星期三｜正月十二" aria-label="2027-02-17｜星期三｜正月十二"><span class="num">17</span><span class="lunar">正月十二</span></div>
+        <div class="day" title="2027-02-18｜星期四｜正月十三" aria-label="2027-02-18｜星期四｜正月十三"><span class="num">18</span><span class="lunar">正月十三</span></div>
+        <div class="day" title="2027-02-19｜星期五｜正月十四" aria-label="2027-02-19｜星期五｜正月十四"><span class="num">19</span><span class="lunar">正月十四</span></div>
+        <div class="day" title="2027-02-20｜星期六｜正月十五" aria-label="2027-02-20｜星期六｜正月十五"><span class="num">20</span><span class="lunar">正月十五</span></div>
+        <div class="day sunday" title="2027-02-21｜星期日｜正月十六｜Sunday" aria-label="2027-02-21｜星期日｜正月十六｜Sunday"><span class="num">21</span><span class="lunar">正月十六</span></div>
+        <div class="day" title="2027-02-22｜星期一｜正月十七" aria-label="2027-02-22｜星期一｜正月十七"><span class="num">22</span><span class="lunar">正月十七</span></div>
+        <div class="day" title="2027-02-23｜星期二｜正月十八" aria-label="2027-02-23｜星期二｜正月十八"><span class="num">23</span><span class="lunar">正月十八</span></div>
+        <div class="day" title="2027-02-24｜星期三｜正月十九" aria-label="2027-02-24｜星期三｜正月十九"><span class="num">24</span><span class="lunar">正月十九</span></div>
+        <div class="day" title="2027-02-25｜星期四｜正月二十" aria-label="2027-02-25｜星期四｜正月二十"><span class="num">25</span><span class="lunar">正月二十</span></div>
+        <div class="day" title="2027-02-26｜星期五｜正月廿一" aria-label="2027-02-26｜星期五｜正月廿一"><span class="num">26</span><span class="lunar">正月廿一</span></div>
+        <div class="day" title="2027-02-27｜星期六｜正月廿二" aria-label="2027-02-27｜星期六｜正月廿二"><span class="num">27</span><span class="lunar">正月廿二</span></div>
+        <div class="day sunday" title="2027-02-28｜星期日｜正月廿三｜Sunday" aria-label="2027-02-28｜星期日｜正月廿三｜Sunday"><span class="num">28</span><span class="lunar">正月廿三</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-3">
+        <h3 id="month-3">3 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        <div class="day" title="2027-03-01｜星期一｜正月廿四" aria-label="2027-03-01｜星期一｜正月廿四"><span class="num">1</span><span class="lunar">正月廿四</span></div>
+        <div class="day" title="2027-03-02｜星期二｜正月廿五" aria-label="2027-03-02｜星期二｜正月廿五"><span class="num">2</span><span class="lunar">正月廿五</span></div>
+        <div class="day" title="2027-03-03｜星期三｜正月廿六" aria-label="2027-03-03｜星期三｜正月廿六"><span class="num">3</span><span class="lunar">正月廿六</span></div>
+        <div class="day" title="2027-03-04｜星期四｜正月廿七" aria-label="2027-03-04｜星期四｜正月廿七"><span class="num">4</span><span class="lunar">正月廿七</span></div>
+        <div class="day" title="2027-03-05｜星期五｜正月廿八" aria-label="2027-03-05｜星期五｜正月廿八"><span class="num">5</span><span class="lunar">正月廿八</span></div>
+        <div class="day" title="2027-03-06｜星期六｜正月廿九" aria-label="2027-03-06｜星期六｜正月廿九"><span class="num">6</span><span class="lunar">正月廿九</span></div>
+        <div class="day sunday" title="2027-03-07｜星期日｜正月三十｜Sunday" aria-label="2027-03-07｜星期日｜正月三十｜Sunday"><span class="num">7</span><span class="lunar">正月三十</span></div>
+        <div class="day" title="2027-03-08｜星期一｜二月初一" aria-label="2027-03-08｜星期一｜二月初一"><span class="num">8</span><span class="lunar">二月初一</span></div>
+        <div class="day" title="2027-03-09｜星期二｜二月初二" aria-label="2027-03-09｜星期二｜二月初二"><span class="num">9</span><span class="lunar">二月初二</span></div>
+        <div class="day" title="2027-03-10｜星期三｜二月初三" aria-label="2027-03-10｜星期三｜二月初三"><span class="num">10</span><span class="lunar">二月初三</span></div>
+        <div class="day" title="2027-03-11｜星期四｜二月初四" aria-label="2027-03-11｜星期四｜二月初四"><span class="num">11</span><span class="lunar">二月初四</span></div>
+        <div class="day" title="2027-03-12｜星期五｜二月初五" aria-label="2027-03-12｜星期五｜二月初五"><span class="num">12</span><span class="lunar">二月初五</span></div>
+        <div class="day" title="2027-03-13｜星期六｜二月初六" aria-label="2027-03-13｜星期六｜二月初六"><span class="num">13</span><span class="lunar">二月初六</span></div>
+        <div class="day sunday" title="2027-03-14｜星期日｜二月初七｜Sunday" aria-label="2027-03-14｜星期日｜二月初七｜Sunday"><span class="num">14</span><span class="lunar">二月初七</span></div>
+        <div class="day" title="2027-03-15｜星期一｜二月初八" aria-label="2027-03-15｜星期一｜二月初八"><span class="num">15</span><span class="lunar">二月初八</span></div>
+        <div class="day" title="2027-03-16｜星期二｜二月初九" aria-label="2027-03-16｜星期二｜二月初九"><span class="num">16</span><span class="lunar">二月初九</span></div>
+        <div class="day" title="2027-03-17｜星期三｜二月初十" aria-label="2027-03-17｜星期三｜二月初十"><span class="num">17</span><span class="lunar">二月初十</span></div>
+        <div class="day" title="2027-03-18｜星期四｜二月十一" aria-label="2027-03-18｜星期四｜二月十一"><span class="num">18</span><span class="lunar">二月十一</span></div>
+        <div class="day" title="2027-03-19｜星期五｜二月十二" aria-label="2027-03-19｜星期五｜二月十二"><span class="num">19</span><span class="lunar">二月十二</span></div>
+        <div class="day" title="2027-03-20｜星期六｜二月十三" aria-label="2027-03-20｜星期六｜二月十三"><span class="num">20</span><span class="lunar">二月十三</span></div>
+        <div class="day sunday" title="2027-03-21｜星期日｜二月十四｜Sunday" aria-label="2027-03-21｜星期日｜二月十四｜Sunday"><span class="num">21</span><span class="lunar">二月十四</span></div>
+        <div class="day" title="2027-03-22｜星期一｜二月十五" aria-label="2027-03-22｜星期一｜二月十五"><span class="num">22</span><span class="lunar">二月十五</span></div>
+        <div class="day" title="2027-03-23｜星期二｜二月十六" aria-label="2027-03-23｜星期二｜二月十六"><span class="num">23</span><span class="lunar">二月十六</span></div>
+        <div class="day" title="2027-03-24｜星期三｜二月十七" aria-label="2027-03-24｜星期三｜二月十七"><span class="num">24</span><span class="lunar">二月十七</span></div>
+        <div class="day" title="2027-03-25｜星期四｜二月十八" aria-label="2027-03-25｜星期四｜二月十八"><span class="num">25</span><span class="lunar">二月十八</span></div>
+        <div class="day public" title="2027-03-26｜星期五｜二月十九｜Good Friday" aria-label="2027-03-26｜星期五｜二月十九｜Good Friday"><span class="num">26</span><span class="lunar">二月十九</span><span class="badge">假</span></div>
+        <div class="day public" title="2027-03-27｜星期六｜二月二十｜Day following Good Friday" aria-label="2027-03-27｜星期六｜二月二十｜Day following Good Friday"><span class="num">27</span><span class="lunar">二月二十</span><span class="badge">假</span></div>
+        <div class="day sunday" title="2027-03-28｜星期日｜二月廿一｜Sunday" aria-label="2027-03-28｜星期日｜二月廿一｜Sunday"><span class="num">28</span><span class="lunar">二月廿一</span></div>
+        <div class="day public" title="2027-03-29｜星期一｜二月廿二｜Easter Monday" aria-label="2027-03-29｜星期一｜二月廿二｜Easter Monday"><span class="num">29</span><span class="lunar">二月廿二</span><span class="badge">假</span></div>
+        <div class="day" title="2027-03-30｜星期二｜二月廿三" aria-label="2027-03-30｜星期二｜二月廿三"><span class="num">30</span><span class="lunar">二月廿三</span></div>
+        <div class="day" title="2027-03-31｜星期三｜二月廿四" aria-label="2027-03-31｜星期三｜二月廿四"><span class="num">31</span><span class="lunar">二月廿四</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-4">
+        <h3 id="month-4">4 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        
+        <div class="day" title="2027-04-01｜星期四｜二月廿五" aria-label="2027-04-01｜星期四｜二月廿五"><span class="num">1</span><span class="lunar">二月廿五</span></div>
+        <div class="day" title="2027-04-02｜星期五｜二月廿六" aria-label="2027-04-02｜星期五｜二月廿六"><span class="num">2</span><span class="lunar">二月廿六</span></div>
+        <div class="day" title="2027-04-03｜星期六｜二月廿七" aria-label="2027-04-03｜星期六｜二月廿七"><span class="num">3</span><span class="lunar">二月廿七</span></div>
+        <div class="day sunday" title="2027-04-04｜星期日｜二月廿八｜Sunday" aria-label="2027-04-04｜星期日｜二月廿八｜Sunday"><span class="num">4</span><span class="lunar">二月廿八</span></div>
+        <div class="day public" title="2027-04-05｜星期一｜二月廿九｜Ching Ming Festival" aria-label="2027-04-05｜星期一｜二月廿九｜Ching Ming Festival"><span class="num">5</span><span class="lunar">二月廿九</span><span class="badge">假</span></div>
+        <div class="day" title="2027-04-06｜星期二｜二月三十" aria-label="2027-04-06｜星期二｜二月三十"><span class="num">6</span><span class="lunar">二月三十</span></div>
+        <div class="day" title="2027-04-07｜星期三｜三月初一" aria-label="2027-04-07｜星期三｜三月初一"><span class="num">7</span><span class="lunar">三月初一</span></div>
+        <div class="day" title="2027-04-08｜星期四｜三月初二" aria-label="2027-04-08｜星期四｜三月初二"><span class="num">8</span><span class="lunar">三月初二</span></div>
+        <div class="day" title="2027-04-09｜星期五｜三月初三" aria-label="2027-04-09｜星期五｜三月初三"><span class="num">9</span><span class="lunar">三月初三</span></div>
+        <div class="day" title="2027-04-10｜星期六｜三月初四" aria-label="2027-04-10｜星期六｜三月初四"><span class="num">10</span><span class="lunar">三月初四</span></div>
+        <div class="day sunday" title="2027-04-11｜星期日｜三月初五｜Sunday" aria-label="2027-04-11｜星期日｜三月初五｜Sunday"><span class="num">11</span><span class="lunar">三月初五</span></div>
+        <div class="day" title="2027-04-12｜星期一｜三月初六" aria-label="2027-04-12｜星期一｜三月初六"><span class="num">12</span><span class="lunar">三月初六</span></div>
+        <div class="day" title="2027-04-13｜星期二｜三月初七" aria-label="2027-04-13｜星期二｜三月初七"><span class="num">13</span><span class="lunar">三月初七</span></div>
+        <div class="day" title="2027-04-14｜星期三｜三月初八" aria-label="2027-04-14｜星期三｜三月初八"><span class="num">14</span><span class="lunar">三月初八</span></div>
+        <div class="day" title="2027-04-15｜星期四｜三月初九" aria-label="2027-04-15｜星期四｜三月初九"><span class="num">15</span><span class="lunar">三月初九</span></div>
+        <div class="day" title="2027-04-16｜星期五｜三月初十" aria-label="2027-04-16｜星期五｜三月初十"><span class="num">16</span><span class="lunar">三月初十</span></div>
+        <div class="day" title="2027-04-17｜星期六｜三月十一" aria-label="2027-04-17｜星期六｜三月十一"><span class="num">17</span><span class="lunar">三月十一</span></div>
+        <div class="day sunday" title="2027-04-18｜星期日｜三月十二｜Sunday" aria-label="2027-04-18｜星期日｜三月十二｜Sunday"><span class="num">18</span><span class="lunar">三月十二</span></div>
+        <div class="day" title="2027-04-19｜星期一｜三月十三" aria-label="2027-04-19｜星期一｜三月十三"><span class="num">19</span><span class="lunar">三月十三</span></div>
+        <div class="day" title="2027-04-20｜星期二｜三月十四" aria-label="2027-04-20｜星期二｜三月十四"><span class="num">20</span><span class="lunar">三月十四</span></div>
+        <div class="day" title="2027-04-21｜星期三｜三月十五" aria-label="2027-04-21｜星期三｜三月十五"><span class="num">21</span><span class="lunar">三月十五</span></div>
+        <div class="day" title="2027-04-22｜星期四｜三月十六" aria-label="2027-04-22｜星期四｜三月十六"><span class="num">22</span><span class="lunar">三月十六</span></div>
+        <div class="day" title="2027-04-23｜星期五｜三月十七" aria-label="2027-04-23｜星期五｜三月十七"><span class="num">23</span><span class="lunar">三月十七</span></div>
+        <div class="day" title="2027-04-24｜星期六｜三月十八" aria-label="2027-04-24｜星期六｜三月十八"><span class="num">24</span><span class="lunar">三月十八</span></div>
+        <div class="day sunday" title="2027-04-25｜星期日｜三月十九｜Sunday" aria-label="2027-04-25｜星期日｜三月十九｜Sunday"><span class="num">25</span><span class="lunar">三月十九</span></div>
+        <div class="day" title="2027-04-26｜星期一｜三月二十" aria-label="2027-04-26｜星期一｜三月二十"><span class="num">26</span><span class="lunar">三月二十</span></div>
+        <div class="day" title="2027-04-27｜星期二｜三月廿一" aria-label="2027-04-27｜星期二｜三月廿一"><span class="num">27</span><span class="lunar">三月廿一</span></div>
+        <div class="day" title="2027-04-28｜星期三｜三月廿二" aria-label="2027-04-28｜星期三｜三月廿二"><span class="num">28</span><span class="lunar">三月廿二</span></div>
+        <div class="day" title="2027-04-29｜星期四｜三月廿三" aria-label="2027-04-29｜星期四｜三月廿三"><span class="num">29</span><span class="lunar">三月廿三</span></div>
+        <div class="day" title="2027-04-30｜星期五｜三月廿四" aria-label="2027-04-30｜星期五｜三月廿四"><span class="num">30</span><span class="lunar">三月廿四</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-5">
+        <h3 id="month-5">5 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        
+        
+        
+        <div class="day public" title="2027-05-01｜星期六｜三月廿五｜Labour Day" aria-label="2027-05-01｜星期六｜三月廿五｜Labour Day"><span class="num">1</span><span class="lunar">三月廿五</span><span class="badge">假</span></div>
+        <div class="day sunday" title="2027-05-02｜星期日｜三月廿六｜Sunday" aria-label="2027-05-02｜星期日｜三月廿六｜Sunday"><span class="num">2</span><span class="lunar">三月廿六</span></div>
+        <div class="day" title="2027-05-03｜星期一｜三月廿七" aria-label="2027-05-03｜星期一｜三月廿七"><span class="num">3</span><span class="lunar">三月廿七</span></div>
+        <div class="day" title="2027-05-04｜星期二｜三月廿八" aria-label="2027-05-04｜星期二｜三月廿八"><span class="num">4</span><span class="lunar">三月廿八</span></div>
+        <div class="day" title="2027-05-05｜星期三｜三月廿九" aria-label="2027-05-05｜星期三｜三月廿九"><span class="num">5</span><span class="lunar">三月廿九</span></div>
+        <div class="day" title="2027-05-06｜星期四｜四月初一" aria-label="2027-05-06｜星期四｜四月初一"><span class="num">6</span><span class="lunar">四月初一</span></div>
+        <div class="day" title="2027-05-07｜星期五｜四月初二" aria-label="2027-05-07｜星期五｜四月初二"><span class="num">7</span><span class="lunar">四月初二</span></div>
+        <div class="day" title="2027-05-08｜星期六｜四月初三" aria-label="2027-05-08｜星期六｜四月初三"><span class="num">8</span><span class="lunar">四月初三</span></div>
+        <div class="day sunday" title="2027-05-09｜星期日｜四月初四｜Sunday" aria-label="2027-05-09｜星期日｜四月初四｜Sunday"><span class="num">9</span><span class="lunar">四月初四</span></div>
+        <div class="day" title="2027-05-10｜星期一｜四月初五" aria-label="2027-05-10｜星期一｜四月初五"><span class="num">10</span><span class="lunar">四月初五</span></div>
+        <div class="day" title="2027-05-11｜星期二｜四月初六" aria-label="2027-05-11｜星期二｜四月初六"><span class="num">11</span><span class="lunar">四月初六</span></div>
+        <div class="day" title="2027-05-12｜星期三｜四月初七" aria-label="2027-05-12｜星期三｜四月初七"><span class="num">12</span><span class="lunar">四月初七</span></div>
+        <div class="day public" title="2027-05-13｜星期四｜四月初八｜Birthday of the Buddha" aria-label="2027-05-13｜星期四｜四月初八｜Birthday of the Buddha"><span class="num">13</span><span class="lunar">四月初八</span><span class="badge">假</span></div>
+        <div class="day" title="2027-05-14｜星期五｜四月初九" aria-label="2027-05-14｜星期五｜四月初九"><span class="num">14</span><span class="lunar">四月初九</span></div>
+        <div class="day" title="2027-05-15｜星期六｜四月初十" aria-label="2027-05-15｜星期六｜四月初十"><span class="num">15</span><span class="lunar">四月初十</span></div>
+        <div class="day sunday" title="2027-05-16｜星期日｜四月十一｜Sunday" aria-label="2027-05-16｜星期日｜四月十一｜Sunday"><span class="num">16</span><span class="lunar">四月十一</span></div>
+        <div class="day" title="2027-05-17｜星期一｜四月十二" aria-label="2027-05-17｜星期一｜四月十二"><span class="num">17</span><span class="lunar">四月十二</span></div>
+        <div class="day" title="2027-05-18｜星期二｜四月十三" aria-label="2027-05-18｜星期二｜四月十三"><span class="num">18</span><span class="lunar">四月十三</span></div>
+        <div class="day" title="2027-05-19｜星期三｜四月十四" aria-label="2027-05-19｜星期三｜四月十四"><span class="num">19</span><span class="lunar">四月十四</span></div>
+        <div class="day" title="2027-05-20｜星期四｜四月十五" aria-label="2027-05-20｜星期四｜四月十五"><span class="num">20</span><span class="lunar">四月十五</span></div>
+        <div class="day" title="2027-05-21｜星期五｜四月十六" aria-label="2027-05-21｜星期五｜四月十六"><span class="num">21</span><span class="lunar">四月十六</span></div>
+        <div class="day" title="2027-05-22｜星期六｜四月十七" aria-label="2027-05-22｜星期六｜四月十七"><span class="num">22</span><span class="lunar">四月十七</span></div>
+        <div class="day sunday" title="2027-05-23｜星期日｜四月十八｜Sunday" aria-label="2027-05-23｜星期日｜四月十八｜Sunday"><span class="num">23</span><span class="lunar">四月十八</span></div>
+        <div class="day" title="2027-05-24｜星期一｜四月十九" aria-label="2027-05-24｜星期一｜四月十九"><span class="num">24</span><span class="lunar">四月十九</span></div>
+        <div class="day" title="2027-05-25｜星期二｜四月二十" aria-label="2027-05-25｜星期二｜四月二十"><span class="num">25</span><span class="lunar">四月二十</span></div>
+        <div class="day" title="2027-05-26｜星期三｜四月廿一" aria-label="2027-05-26｜星期三｜四月廿一"><span class="num">26</span><span class="lunar">四月廿一</span></div>
+        <div class="day" title="2027-05-27｜星期四｜四月廿二" aria-label="2027-05-27｜星期四｜四月廿二"><span class="num">27</span><span class="lunar">四月廿二</span></div>
+        <div class="day" title="2027-05-28｜星期五｜四月廿三" aria-label="2027-05-28｜星期五｜四月廿三"><span class="num">28</span><span class="lunar">四月廿三</span></div>
+        <div class="day" title="2027-05-29｜星期六｜四月廿四" aria-label="2027-05-29｜星期六｜四月廿四"><span class="num">29</span><span class="lunar">四月廿四</span></div>
+        <div class="day sunday" title="2027-05-30｜星期日｜四月廿五｜Sunday" aria-label="2027-05-30｜星期日｜四月廿五｜Sunday"><span class="num">30</span><span class="lunar">四月廿五</span></div>
+        <div class="day" title="2027-05-31｜星期一｜四月廿六" aria-label="2027-05-31｜星期一｜四月廿六"><span class="num">31</span><span class="lunar">四月廿六</span></div>
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-6">
+        <h3 id="month-6">6 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        <div class="day" title="2027-06-01｜星期二｜四月廿七" aria-label="2027-06-01｜星期二｜四月廿七"><span class="num">1</span><span class="lunar">四月廿七</span></div>
+        <div class="day" title="2027-06-02｜星期三｜四月廿八" aria-label="2027-06-02｜星期三｜四月廿八"><span class="num">2</span><span class="lunar">四月廿八</span></div>
+        <div class="day" title="2027-06-03｜星期四｜四月廿九" aria-label="2027-06-03｜星期四｜四月廿九"><span class="num">3</span><span class="lunar">四月廿九</span></div>
+        <div class="day" title="2027-06-04｜星期五｜四月三十" aria-label="2027-06-04｜星期五｜四月三十"><span class="num">4</span><span class="lunar">四月三十</span></div>
+        <div class="day" title="2027-06-05｜星期六｜五月初一" aria-label="2027-06-05｜星期六｜五月初一"><span class="num">5</span><span class="lunar">五月初一</span></div>
+        <div class="day sunday" title="2027-06-06｜星期日｜五月初二｜Sunday" aria-label="2027-06-06｜星期日｜五月初二｜Sunday"><span class="num">6</span><span class="lunar">五月初二</span></div>
+        <div class="day" title="2027-06-07｜星期一｜五月初三" aria-label="2027-06-07｜星期一｜五月初三"><span class="num">7</span><span class="lunar">五月初三</span></div>
+        <div class="day" title="2027-06-08｜星期二｜五月初四" aria-label="2027-06-08｜星期二｜五月初四"><span class="num">8</span><span class="lunar">五月初四</span></div>
+        <div class="day public" title="2027-06-09｜星期三｜五月初五｜Tuen Ng Festival" aria-label="2027-06-09｜星期三｜五月初五｜Tuen Ng Festival"><span class="num">9</span><span class="lunar">五月初五</span><span class="badge">假</span></div>
+        <div class="day" title="2027-06-10｜星期四｜五月初六" aria-label="2027-06-10｜星期四｜五月初六"><span class="num">10</span><span class="lunar">五月初六</span></div>
+        <div class="day" title="2027-06-11｜星期五｜五月初七" aria-label="2027-06-11｜星期五｜五月初七"><span class="num">11</span><span class="lunar">五月初七</span></div>
+        <div class="day" title="2027-06-12｜星期六｜五月初八" aria-label="2027-06-12｜星期六｜五月初八"><span class="num">12</span><span class="lunar">五月初八</span></div>
+        <div class="day sunday" title="2027-06-13｜星期日｜五月初九｜Sunday" aria-label="2027-06-13｜星期日｜五月初九｜Sunday"><span class="num">13</span><span class="lunar">五月初九</span></div>
+        <div class="day" title="2027-06-14｜星期一｜五月初十" aria-label="2027-06-14｜星期一｜五月初十"><span class="num">14</span><span class="lunar">五月初十</span></div>
+        <div class="day" title="2027-06-15｜星期二｜五月十一" aria-label="2027-06-15｜星期二｜五月十一"><span class="num">15</span><span class="lunar">五月十一</span></div>
+        <div class="day" title="2027-06-16｜星期三｜五月十二" aria-label="2027-06-16｜星期三｜五月十二"><span class="num">16</span><span class="lunar">五月十二</span></div>
+        <div class="day" title="2027-06-17｜星期四｜五月十三" aria-label="2027-06-17｜星期四｜五月十三"><span class="num">17</span><span class="lunar">五月十三</span></div>
+        <div class="day" title="2027-06-18｜星期五｜五月十四" aria-label="2027-06-18｜星期五｜五月十四"><span class="num">18</span><span class="lunar">五月十四</span></div>
+        <div class="day" title="2027-06-19｜星期六｜五月十五" aria-label="2027-06-19｜星期六｜五月十五"><span class="num">19</span><span class="lunar">五月十五</span></div>
+        <div class="day sunday" title="2027-06-20｜星期日｜五月十六｜Sunday" aria-label="2027-06-20｜星期日｜五月十六｜Sunday"><span class="num">20</span><span class="lunar">五月十六</span></div>
+        <div class="day" title="2027-06-21｜星期一｜五月十七" aria-label="2027-06-21｜星期一｜五月十七"><span class="num">21</span><span class="lunar">五月十七</span></div>
+        <div class="day" title="2027-06-22｜星期二｜五月十八" aria-label="2027-06-22｜星期二｜五月十八"><span class="num">22</span><span class="lunar">五月十八</span></div>
+        <div class="day" title="2027-06-23｜星期三｜五月十九" aria-label="2027-06-23｜星期三｜五月十九"><span class="num">23</span><span class="lunar">五月十九</span></div>
+        <div class="day" title="2027-06-24｜星期四｜五月二十" aria-label="2027-06-24｜星期四｜五月二十"><span class="num">24</span><span class="lunar">五月二十</span></div>
+        <div class="day" title="2027-06-25｜星期五｜五月廿一" aria-label="2027-06-25｜星期五｜五月廿一"><span class="num">25</span><span class="lunar">五月廿一</span></div>
+        <div class="day" title="2027-06-26｜星期六｜五月廿二" aria-label="2027-06-26｜星期六｜五月廿二"><span class="num">26</span><span class="lunar">五月廿二</span></div>
+        <div class="day sunday" title="2027-06-27｜星期日｜五月廿三｜Sunday" aria-label="2027-06-27｜星期日｜五月廿三｜Sunday"><span class="num">27</span><span class="lunar">五月廿三</span></div>
+        <div class="day" title="2027-06-28｜星期一｜五月廿四" aria-label="2027-06-28｜星期一｜五月廿四"><span class="num">28</span><span class="lunar">五月廿四</span></div>
+        <div class="day" title="2027-06-29｜星期二｜五月廿五" aria-label="2027-06-29｜星期二｜五月廿五"><span class="num">29</span><span class="lunar">五月廿五</span></div>
+        <div class="day" title="2027-06-30｜星期三｜五月廿六" aria-label="2027-06-30｜星期三｜五月廿六"><span class="num">30</span><span class="lunar">五月廿六</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-7">
+        <h3 id="month-7">7 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        
+        <div class="day public" title="2027-07-01｜星期四｜五月廿七｜HKSAR Establishment Day" aria-label="2027-07-01｜星期四｜五月廿七｜HKSAR Establishment Day"><span class="num">1</span><span class="lunar">五月廿七</span><span class="badge">假</span></div>
+        <div class="day" title="2027-07-02｜星期五｜五月廿八" aria-label="2027-07-02｜星期五｜五月廿八"><span class="num">2</span><span class="lunar">五月廿八</span></div>
+        <div class="day" title="2027-07-03｜星期六｜五月廿九" aria-label="2027-07-03｜星期六｜五月廿九"><span class="num">3</span><span class="lunar">五月廿九</span></div>
+        <div class="day sunday" title="2027-07-04｜星期日｜六月初一｜Sunday" aria-label="2027-07-04｜星期日｜六月初一｜Sunday"><span class="num">4</span><span class="lunar">六月初一</span></div>
+        <div class="day" title="2027-07-05｜星期一｜六月初二" aria-label="2027-07-05｜星期一｜六月初二"><span class="num">5</span><span class="lunar">六月初二</span></div>
+        <div class="day" title="2027-07-06｜星期二｜六月初三" aria-label="2027-07-06｜星期二｜六月初三"><span class="num">6</span><span class="lunar">六月初三</span></div>
+        <div class="day" title="2027-07-07｜星期三｜六月初四" aria-label="2027-07-07｜星期三｜六月初四"><span class="num">7</span><span class="lunar">六月初四</span></div>
+        <div class="day" title="2027-07-08｜星期四｜六月初五" aria-label="2027-07-08｜星期四｜六月初五"><span class="num">8</span><span class="lunar">六月初五</span></div>
+        <div class="day" title="2027-07-09｜星期五｜六月初六" aria-label="2027-07-09｜星期五｜六月初六"><span class="num">9</span><span class="lunar">六月初六</span></div>
+        <div class="day" title="2027-07-10｜星期六｜六月初七" aria-label="2027-07-10｜星期六｜六月初七"><span class="num">10</span><span class="lunar">六月初七</span></div>
+        <div class="day sunday" title="2027-07-11｜星期日｜六月初八｜Sunday" aria-label="2027-07-11｜星期日｜六月初八｜Sunday"><span class="num">11</span><span class="lunar">六月初八</span></div>
+        <div class="day" title="2027-07-12｜星期一｜六月初九" aria-label="2027-07-12｜星期一｜六月初九"><span class="num">12</span><span class="lunar">六月初九</span></div>
+        <div class="day" title="2027-07-13｜星期二｜六月初十" aria-label="2027-07-13｜星期二｜六月初十"><span class="num">13</span><span class="lunar">六月初十</span></div>
+        <div class="day" title="2027-07-14｜星期三｜六月十一" aria-label="2027-07-14｜星期三｜六月十一"><span class="num">14</span><span class="lunar">六月十一</span></div>
+        <div class="day" title="2027-07-15｜星期四｜六月十二" aria-label="2027-07-15｜星期四｜六月十二"><span class="num">15</span><span class="lunar">六月十二</span></div>
+        <div class="day" title="2027-07-16｜星期五｜六月十三" aria-label="2027-07-16｜星期五｜六月十三"><span class="num">16</span><span class="lunar">六月十三</span></div>
+        <div class="day" title="2027-07-17｜星期六｜六月十四" aria-label="2027-07-17｜星期六｜六月十四"><span class="num">17</span><span class="lunar">六月十四</span></div>
+        <div class="day sunday" title="2027-07-18｜星期日｜六月十五｜Sunday" aria-label="2027-07-18｜星期日｜六月十五｜Sunday"><span class="num">18</span><span class="lunar">六月十五</span></div>
+        <div class="day" title="2027-07-19｜星期一｜六月十六" aria-label="2027-07-19｜星期一｜六月十六"><span class="num">19</span><span class="lunar">六月十六</span></div>
+        <div class="day" title="2027-07-20｜星期二｜六月十七" aria-label="2027-07-20｜星期二｜六月十七"><span class="num">20</span><span class="lunar">六月十七</span></div>
+        <div class="day" title="2027-07-21｜星期三｜六月十八" aria-label="2027-07-21｜星期三｜六月十八"><span class="num">21</span><span class="lunar">六月十八</span></div>
+        <div class="day" title="2027-07-22｜星期四｜六月十九" aria-label="2027-07-22｜星期四｜六月十九"><span class="num">22</span><span class="lunar">六月十九</span></div>
+        <div class="day" title="2027-07-23｜星期五｜六月二十" aria-label="2027-07-23｜星期五｜六月二十"><span class="num">23</span><span class="lunar">六月二十</span></div>
+        <div class="day" title="2027-07-24｜星期六｜六月廿一" aria-label="2027-07-24｜星期六｜六月廿一"><span class="num">24</span><span class="lunar">六月廿一</span></div>
+        <div class="day sunday" title="2027-07-25｜星期日｜六月廿二｜Sunday" aria-label="2027-07-25｜星期日｜六月廿二｜Sunday"><span class="num">25</span><span class="lunar">六月廿二</span></div>
+        <div class="day" title="2027-07-26｜星期一｜六月廿三" aria-label="2027-07-26｜星期一｜六月廿三"><span class="num">26</span><span class="lunar">六月廿三</span></div>
+        <div class="day" title="2027-07-27｜星期二｜六月廿四" aria-label="2027-07-27｜星期二｜六月廿四"><span class="num">27</span><span class="lunar">六月廿四</span></div>
+        <div class="day" title="2027-07-28｜星期三｜六月廿五" aria-label="2027-07-28｜星期三｜六月廿五"><span class="num">28</span><span class="lunar">六月廿五</span></div>
+        <div class="day" title="2027-07-29｜星期四｜六月廿六" aria-label="2027-07-29｜星期四｜六月廿六"><span class="num">29</span><span class="lunar">六月廿六</span></div>
+        <div class="day" title="2027-07-30｜星期五｜六月廿七" aria-label="2027-07-30｜星期五｜六月廿七"><span class="num">30</span><span class="lunar">六月廿七</span></div>
+        <div class="day" title="2027-07-31｜星期六｜六月廿八" aria-label="2027-07-31｜星期六｜六月廿八"><span class="num">31</span><span class="lunar">六月廿八</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-8">
+        <h3 id="month-8">8 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        
+        
+        
+        
+        <div class="day sunday" title="2027-08-01｜星期日｜六月廿九｜Sunday" aria-label="2027-08-01｜星期日｜六月廿九｜Sunday"><span class="num">1</span><span class="lunar">六月廿九</span></div>
+        <div class="day" title="2027-08-02｜星期一｜七月初一" aria-label="2027-08-02｜星期一｜七月初一"><span class="num">2</span><span class="lunar">七月初一</span></div>
+        <div class="day" title="2027-08-03｜星期二｜七月初二" aria-label="2027-08-03｜星期二｜七月初二"><span class="num">3</span><span class="lunar">七月初二</span></div>
+        <div class="day" title="2027-08-04｜星期三｜七月初三" aria-label="2027-08-04｜星期三｜七月初三"><span class="num">4</span><span class="lunar">七月初三</span></div>
+        <div class="day" title="2027-08-05｜星期四｜七月初四" aria-label="2027-08-05｜星期四｜七月初四"><span class="num">5</span><span class="lunar">七月初四</span></div>
+        <div class="day" title="2027-08-06｜星期五｜七月初五" aria-label="2027-08-06｜星期五｜七月初五"><span class="num">6</span><span class="lunar">七月初五</span></div>
+        <div class="day" title="2027-08-07｜星期六｜七月初六" aria-label="2027-08-07｜星期六｜七月初六"><span class="num">7</span><span class="lunar">七月初六</span></div>
+        <div class="day sunday" title="2027-08-08｜星期日｜七月初七｜Sunday" aria-label="2027-08-08｜星期日｜七月初七｜Sunday"><span class="num">8</span><span class="lunar">七月初七</span></div>
+        <div class="day" title="2027-08-09｜星期一｜七月初八" aria-label="2027-08-09｜星期一｜七月初八"><span class="num">9</span><span class="lunar">七月初八</span></div>
+        <div class="day" title="2027-08-10｜星期二｜七月初九" aria-label="2027-08-10｜星期二｜七月初九"><span class="num">10</span><span class="lunar">七月初九</span></div>
+        <div class="day" title="2027-08-11｜星期三｜七月初十" aria-label="2027-08-11｜星期三｜七月初十"><span class="num">11</span><span class="lunar">七月初十</span></div>
+        <div class="day" title="2027-08-12｜星期四｜七月十一" aria-label="2027-08-12｜星期四｜七月十一"><span class="num">12</span><span class="lunar">七月十一</span></div>
+        <div class="day" title="2027-08-13｜星期五｜七月十二" aria-label="2027-08-13｜星期五｜七月十二"><span class="num">13</span><span class="lunar">七月十二</span></div>
+        <div class="day" title="2027-08-14｜星期六｜七月十三" aria-label="2027-08-14｜星期六｜七月十三"><span class="num">14</span><span class="lunar">七月十三</span></div>
+        <div class="day sunday" title="2027-08-15｜星期日｜七月十四｜Sunday" aria-label="2027-08-15｜星期日｜七月十四｜Sunday"><span class="num">15</span><span class="lunar">七月十四</span></div>
+        <div class="day" title="2027-08-16｜星期一｜七月十五" aria-label="2027-08-16｜星期一｜七月十五"><span class="num">16</span><span class="lunar">七月十五</span></div>
+        <div class="day" title="2027-08-17｜星期二｜七月十六" aria-label="2027-08-17｜星期二｜七月十六"><span class="num">17</span><span class="lunar">七月十六</span></div>
+        <div class="day" title="2027-08-18｜星期三｜七月十七" aria-label="2027-08-18｜星期三｜七月十七"><span class="num">18</span><span class="lunar">七月十七</span></div>
+        <div class="day" title="2027-08-19｜星期四｜七月十八" aria-label="2027-08-19｜星期四｜七月十八"><span class="num">19</span><span class="lunar">七月十八</span></div>
+        <div class="day" title="2027-08-20｜星期五｜七月十九" aria-label="2027-08-20｜星期五｜七月十九"><span class="num">20</span><span class="lunar">七月十九</span></div>
+        <div class="day" title="2027-08-21｜星期六｜七月二十" aria-label="2027-08-21｜星期六｜七月二十"><span class="num">21</span><span class="lunar">七月二十</span></div>
+        <div class="day sunday" title="2027-08-22｜星期日｜七月廿一｜Sunday" aria-label="2027-08-22｜星期日｜七月廿一｜Sunday"><span class="num">22</span><span class="lunar">七月廿一</span></div>
+        <div class="day" title="2027-08-23｜星期一｜七月廿二" aria-label="2027-08-23｜星期一｜七月廿二"><span class="num">23</span><span class="lunar">七月廿二</span></div>
+        <div class="day" title="2027-08-24｜星期二｜七月廿三" aria-label="2027-08-24｜星期二｜七月廿三"><span class="num">24</span><span class="lunar">七月廿三</span></div>
+        <div class="day" title="2027-08-25｜星期三｜七月廿四" aria-label="2027-08-25｜星期三｜七月廿四"><span class="num">25</span><span class="lunar">七月廿四</span></div>
+        <div class="day" title="2027-08-26｜星期四｜七月廿五" aria-label="2027-08-26｜星期四｜七月廿五"><span class="num">26</span><span class="lunar">七月廿五</span></div>
+        <div class="day" title="2027-08-27｜星期五｜七月廿六" aria-label="2027-08-27｜星期五｜七月廿六"><span class="num">27</span><span class="lunar">七月廿六</span></div>
+        <div class="day" title="2027-08-28｜星期六｜七月廿七" aria-label="2027-08-28｜星期六｜七月廿七"><span class="num">28</span><span class="lunar">七月廿七</span></div>
+        <div class="day sunday" title="2027-08-29｜星期日｜七月廿八｜Sunday" aria-label="2027-08-29｜星期日｜七月廿八｜Sunday"><span class="num">29</span><span class="lunar">七月廿八</span></div>
+        <div class="day" title="2027-08-30｜星期一｜七月廿九" aria-label="2027-08-30｜星期一｜七月廿九"><span class="num">30</span><span class="lunar">七月廿九</span></div>
+        <div class="day" title="2027-08-31｜星期二｜七月三十" aria-label="2027-08-31｜星期二｜七月三十"><span class="num">31</span><span class="lunar">七月三十</span></div>
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-9">
+        <h3 id="month-9">9 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        <div class="day" title="2027-09-01｜星期三｜八月初一" aria-label="2027-09-01｜星期三｜八月初一"><span class="num">1</span><span class="lunar">八月初一</span></div>
+        <div class="day" title="2027-09-02｜星期四｜八月初二" aria-label="2027-09-02｜星期四｜八月初二"><span class="num">2</span><span class="lunar">八月初二</span></div>
+        <div class="day" title="2027-09-03｜星期五｜八月初三" aria-label="2027-09-03｜星期五｜八月初三"><span class="num">3</span><span class="lunar">八月初三</span></div>
+        <div class="day" title="2027-09-04｜星期六｜八月初四" aria-label="2027-09-04｜星期六｜八月初四"><span class="num">4</span><span class="lunar">八月初四</span></div>
+        <div class="day sunday" title="2027-09-05｜星期日｜八月初五｜Sunday" aria-label="2027-09-05｜星期日｜八月初五｜Sunday"><span class="num">5</span><span class="lunar">八月初五</span></div>
+        <div class="day" title="2027-09-06｜星期一｜八月初六" aria-label="2027-09-06｜星期一｜八月初六"><span class="num">6</span><span class="lunar">八月初六</span></div>
+        <div class="day" title="2027-09-07｜星期二｜八月初七" aria-label="2027-09-07｜星期二｜八月初七"><span class="num">7</span><span class="lunar">八月初七</span></div>
+        <div class="day" title="2027-09-08｜星期三｜八月初八" aria-label="2027-09-08｜星期三｜八月初八"><span class="num">8</span><span class="lunar">八月初八</span></div>
+        <div class="day" title="2027-09-09｜星期四｜八月初九" aria-label="2027-09-09｜星期四｜八月初九"><span class="num">9</span><span class="lunar">八月初九</span></div>
+        <div class="day" title="2027-09-10｜星期五｜八月初十" aria-label="2027-09-10｜星期五｜八月初十"><span class="num">10</span><span class="lunar">八月初十</span></div>
+        <div class="day" title="2027-09-11｜星期六｜八月十一" aria-label="2027-09-11｜星期六｜八月十一"><span class="num">11</span><span class="lunar">八月十一</span></div>
+        <div class="day sunday" title="2027-09-12｜星期日｜八月十二｜Sunday" aria-label="2027-09-12｜星期日｜八月十二｜Sunday"><span class="num">12</span><span class="lunar">八月十二</span></div>
+        <div class="day" title="2027-09-13｜星期一｜八月十三" aria-label="2027-09-13｜星期一｜八月十三"><span class="num">13</span><span class="lunar">八月十三</span></div>
+        <div class="day" title="2027-09-14｜星期二｜八月十四" aria-label="2027-09-14｜星期二｜八月十四"><span class="num">14</span><span class="lunar">八月十四</span></div>
+        <div class="day festival" title="2027-09-15｜星期三｜八月十五｜Mid-Autumn Festival" aria-label="2027-09-15｜星期三｜八月十五｜Mid-Autumn Festival"><span class="num">15</span><span class="lunar">八月十五</span><span class="badge">節</span></div>
+        <div class="day public" title="2027-09-16｜星期四｜八月十六｜Day following Mid-Autumn Festival" aria-label="2027-09-16｜星期四｜八月十六｜Day following Mid-Autumn Festival"><span class="num">16</span><span class="lunar">八月十六</span><span class="badge">假</span></div>
+        <div class="day" title="2027-09-17｜星期五｜八月十七" aria-label="2027-09-17｜星期五｜八月十七"><span class="num">17</span><span class="lunar">八月十七</span></div>
+        <div class="day" title="2027-09-18｜星期六｜八月十八" aria-label="2027-09-18｜星期六｜八月十八"><span class="num">18</span><span class="lunar">八月十八</span></div>
+        <div class="day sunday" title="2027-09-19｜星期日｜八月十九｜Sunday" aria-label="2027-09-19｜星期日｜八月十九｜Sunday"><span class="num">19</span><span class="lunar">八月十九</span></div>
+        <div class="day" title="2027-09-20｜星期一｜八月二十" aria-label="2027-09-20｜星期一｜八月二十"><span class="num">20</span><span class="lunar">八月二十</span></div>
+        <div class="day" title="2027-09-21｜星期二｜八月廿一" aria-label="2027-09-21｜星期二｜八月廿一"><span class="num">21</span><span class="lunar">八月廿一</span></div>
+        <div class="day" title="2027-09-22｜星期三｜八月廿二" aria-label="2027-09-22｜星期三｜八月廿二"><span class="num">22</span><span class="lunar">八月廿二</span></div>
+        <div class="day" title="2027-09-23｜星期四｜八月廿三" aria-label="2027-09-23｜星期四｜八月廿三"><span class="num">23</span><span class="lunar">八月廿三</span></div>
+        <div class="day" title="2027-09-24｜星期五｜八月廿四" aria-label="2027-09-24｜星期五｜八月廿四"><span class="num">24</span><span class="lunar">八月廿四</span></div>
+        <div class="day" title="2027-09-25｜星期六｜八月廿五" aria-label="2027-09-25｜星期六｜八月廿五"><span class="num">25</span><span class="lunar">八月廿五</span></div>
+        <div class="day sunday" title="2027-09-26｜星期日｜八月廿六｜Sunday" aria-label="2027-09-26｜星期日｜八月廿六｜Sunday"><span class="num">26</span><span class="lunar">八月廿六</span></div>
+        <div class="day" title="2027-09-27｜星期一｜八月廿七" aria-label="2027-09-27｜星期一｜八月廿七"><span class="num">27</span><span class="lunar">八月廿七</span></div>
+        <div class="day" title="2027-09-28｜星期二｜八月廿八" aria-label="2027-09-28｜星期二｜八月廿八"><span class="num">28</span><span class="lunar">八月廿八</span></div>
+        <div class="day" title="2027-09-29｜星期三｜八月廿九" aria-label="2027-09-29｜星期三｜八月廿九"><span class="num">29</span><span class="lunar">八月廿九</span></div>
+        <div class="day" title="2027-09-30｜星期四｜九月初一" aria-label="2027-09-30｜星期四｜九月初一"><span class="num">30</span><span class="lunar">九月初一</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-10">
+        <h3 id="month-10">10 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        
+        
+        <div class="day public" title="2027-10-01｜星期五｜九月初二｜National Day" aria-label="2027-10-01｜星期五｜九月初二｜National Day"><span class="num">1</span><span class="lunar">九月初二</span><span class="badge">假</span></div>
+        <div class="day" title="2027-10-02｜星期六｜九月初三" aria-label="2027-10-02｜星期六｜九月初三"><span class="num">2</span><span class="lunar">九月初三</span></div>
+        <div class="day sunday" title="2027-10-03｜星期日｜九月初四｜Sunday" aria-label="2027-10-03｜星期日｜九月初四｜Sunday"><span class="num">3</span><span class="lunar">九月初四</span></div>
+        <div class="day" title="2027-10-04｜星期一｜九月初五" aria-label="2027-10-04｜星期一｜九月初五"><span class="num">4</span><span class="lunar">九月初五</span></div>
+        <div class="day" title="2027-10-05｜星期二｜九月初六" aria-label="2027-10-05｜星期二｜九月初六"><span class="num">5</span><span class="lunar">九月初六</span></div>
+        <div class="day" title="2027-10-06｜星期三｜九月初七" aria-label="2027-10-06｜星期三｜九月初七"><span class="num">6</span><span class="lunar">九月初七</span></div>
+        <div class="day" title="2027-10-07｜星期四｜九月初八" aria-label="2027-10-07｜星期四｜九月初八"><span class="num">7</span><span class="lunar">九月初八</span></div>
+        <div class="day public" title="2027-10-08｜星期五｜九月初九｜Chung Yeung Festival" aria-label="2027-10-08｜星期五｜九月初九｜Chung Yeung Festival"><span class="num">8</span><span class="lunar">九月初九</span><span class="badge">假</span></div>
+        <div class="day" title="2027-10-09｜星期六｜九月初十" aria-label="2027-10-09｜星期六｜九月初十"><span class="num">9</span><span class="lunar">九月初十</span></div>
+        <div class="day sunday" title="2027-10-10｜星期日｜九月十一｜Sunday" aria-label="2027-10-10｜星期日｜九月十一｜Sunday"><span class="num">10</span><span class="lunar">九月十一</span></div>
+        <div class="day" title="2027-10-11｜星期一｜九月十二" aria-label="2027-10-11｜星期一｜九月十二"><span class="num">11</span><span class="lunar">九月十二</span></div>
+        <div class="day" title="2027-10-12｜星期二｜九月十三" aria-label="2027-10-12｜星期二｜九月十三"><span class="num">12</span><span class="lunar">九月十三</span></div>
+        <div class="day" title="2027-10-13｜星期三｜九月十四" aria-label="2027-10-13｜星期三｜九月十四"><span class="num">13</span><span class="lunar">九月十四</span></div>
+        <div class="day" title="2027-10-14｜星期四｜九月十五" aria-label="2027-10-14｜星期四｜九月十五"><span class="num">14</span><span class="lunar">九月十五</span></div>
+        <div class="day" title="2027-10-15｜星期五｜九月十六" aria-label="2027-10-15｜星期五｜九月十六"><span class="num">15</span><span class="lunar">九月十六</span></div>
+        <div class="day" title="2027-10-16｜星期六｜九月十七" aria-label="2027-10-16｜星期六｜九月十七"><span class="num">16</span><span class="lunar">九月十七</span></div>
+        <div class="day sunday" title="2027-10-17｜星期日｜九月十八｜Sunday" aria-label="2027-10-17｜星期日｜九月十八｜Sunday"><span class="num">17</span><span class="lunar">九月十八</span></div>
+        <div class="day" title="2027-10-18｜星期一｜九月十九" aria-label="2027-10-18｜星期一｜九月十九"><span class="num">18</span><span class="lunar">九月十九</span></div>
+        <div class="day" title="2027-10-19｜星期二｜九月二十" aria-label="2027-10-19｜星期二｜九月二十"><span class="num">19</span><span class="lunar">九月二十</span></div>
+        <div class="day" title="2027-10-20｜星期三｜九月廿一" aria-label="2027-10-20｜星期三｜九月廿一"><span class="num">20</span><span class="lunar">九月廿一</span></div>
+        <div class="day" title="2027-10-21｜星期四｜九月廿二" aria-label="2027-10-21｜星期四｜九月廿二"><span class="num">21</span><span class="lunar">九月廿二</span></div>
+        <div class="day" title="2027-10-22｜星期五｜九月廿三" aria-label="2027-10-22｜星期五｜九月廿三"><span class="num">22</span><span class="lunar">九月廿三</span></div>
+        <div class="day" title="2027-10-23｜星期六｜九月廿四" aria-label="2027-10-23｜星期六｜九月廿四"><span class="num">23</span><span class="lunar">九月廿四</span></div>
+        <div class="day sunday" title="2027-10-24｜星期日｜九月廿五｜Sunday" aria-label="2027-10-24｜星期日｜九月廿五｜Sunday"><span class="num">24</span><span class="lunar">九月廿五</span></div>
+        <div class="day" title="2027-10-25｜星期一｜九月廿六" aria-label="2027-10-25｜星期一｜九月廿六"><span class="num">25</span><span class="lunar">九月廿六</span></div>
+        <div class="day" title="2027-10-26｜星期二｜九月廿七" aria-label="2027-10-26｜星期二｜九月廿七"><span class="num">26</span><span class="lunar">九月廿七</span></div>
+        <div class="day" title="2027-10-27｜星期三｜九月廿八" aria-label="2027-10-27｜星期三｜九月廿八"><span class="num">27</span><span class="lunar">九月廿八</span></div>
+        <div class="day" title="2027-10-28｜星期四｜九月廿九" aria-label="2027-10-28｜星期四｜九月廿九"><span class="num">28</span><span class="lunar">九月廿九</span></div>
+        <div class="day" title="2027-10-29｜星期五｜十月初一" aria-label="2027-10-29｜星期五｜十月初一"><span class="num">29</span><span class="lunar">十月初一</span></div>
+        <div class="day" title="2027-10-30｜星期六｜十月初二" aria-label="2027-10-30｜星期六｜十月初二"><span class="num">30</span><span class="lunar">十月初二</span></div>
+        <div class="day sunday" title="2027-10-31｜星期日｜十月初三｜Sunday" aria-label="2027-10-31｜星期日｜十月初三｜Sunday"><span class="num">31</span><span class="lunar">十月初三</span></div>
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-11">
+        <h3 id="month-11">11 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        <div class="day" title="2027-11-01｜星期一｜十月初四" aria-label="2027-11-01｜星期一｜十月初四"><span class="num">1</span><span class="lunar">十月初四</span></div>
+        <div class="day" title="2027-11-02｜星期二｜十月初五" aria-label="2027-11-02｜星期二｜十月初五"><span class="num">2</span><span class="lunar">十月初五</span></div>
+        <div class="day" title="2027-11-03｜星期三｜十月初六" aria-label="2027-11-03｜星期三｜十月初六"><span class="num">3</span><span class="lunar">十月初六</span></div>
+        <div class="day" title="2027-11-04｜星期四｜十月初七" aria-label="2027-11-04｜星期四｜十月初七"><span class="num">4</span><span class="lunar">十月初七</span></div>
+        <div class="day" title="2027-11-05｜星期五｜十月初八" aria-label="2027-11-05｜星期五｜十月初八"><span class="num">5</span><span class="lunar">十月初八</span></div>
+        <div class="day" title="2027-11-06｜星期六｜十月初九" aria-label="2027-11-06｜星期六｜十月初九"><span class="num">6</span><span class="lunar">十月初九</span></div>
+        <div class="day sunday" title="2027-11-07｜星期日｜十月初十｜Sunday" aria-label="2027-11-07｜星期日｜十月初十｜Sunday"><span class="num">7</span><span class="lunar">十月初十</span></div>
+        <div class="day" title="2027-11-08｜星期一｜十月十一" aria-label="2027-11-08｜星期一｜十月十一"><span class="num">8</span><span class="lunar">十月十一</span></div>
+        <div class="day" title="2027-11-09｜星期二｜十月十二" aria-label="2027-11-09｜星期二｜十月十二"><span class="num">9</span><span class="lunar">十月十二</span></div>
+        <div class="day" title="2027-11-10｜星期三｜十月十三" aria-label="2027-11-10｜星期三｜十月十三"><span class="num">10</span><span class="lunar">十月十三</span></div>
+        <div class="day" title="2027-11-11｜星期四｜十月十四" aria-label="2027-11-11｜星期四｜十月十四"><span class="num">11</span><span class="lunar">十月十四</span></div>
+        <div class="day" title="2027-11-12｜星期五｜十月十五" aria-label="2027-11-12｜星期五｜十月十五"><span class="num">12</span><span class="lunar">十月十五</span></div>
+        <div class="day" title="2027-11-13｜星期六｜十月十六" aria-label="2027-11-13｜星期六｜十月十六"><span class="num">13</span><span class="lunar">十月十六</span></div>
+        <div class="day sunday" title="2027-11-14｜星期日｜十月十七｜Sunday" aria-label="2027-11-14｜星期日｜十月十七｜Sunday"><span class="num">14</span><span class="lunar">十月十七</span></div>
+        <div class="day" title="2027-11-15｜星期一｜十月十八" aria-label="2027-11-15｜星期一｜十月十八"><span class="num">15</span><span class="lunar">十月十八</span></div>
+        <div class="day" title="2027-11-16｜星期二｜十月十九" aria-label="2027-11-16｜星期二｜十月十九"><span class="num">16</span><span class="lunar">十月十九</span></div>
+        <div class="day" title="2027-11-17｜星期三｜十月二十" aria-label="2027-11-17｜星期三｜十月二十"><span class="num">17</span><span class="lunar">十月二十</span></div>
+        <div class="day" title="2027-11-18｜星期四｜十月廿一" aria-label="2027-11-18｜星期四｜十月廿一"><span class="num">18</span><span class="lunar">十月廿一</span></div>
+        <div class="day" title="2027-11-19｜星期五｜十月廿二" aria-label="2027-11-19｜星期五｜十月廿二"><span class="num">19</span><span class="lunar">十月廿二</span></div>
+        <div class="day" title="2027-11-20｜星期六｜十月廿三" aria-label="2027-11-20｜星期六｜十月廿三"><span class="num">20</span><span class="lunar">十月廿三</span></div>
+        <div class="day sunday" title="2027-11-21｜星期日｜十月廿四｜Sunday" aria-label="2027-11-21｜星期日｜十月廿四｜Sunday"><span class="num">21</span><span class="lunar">十月廿四</span></div>
+        <div class="day" title="2027-11-22｜星期一｜十月廿五" aria-label="2027-11-22｜星期一｜十月廿五"><span class="num">22</span><span class="lunar">十月廿五</span></div>
+        <div class="day" title="2027-11-23｜星期二｜十月廿六" aria-label="2027-11-23｜星期二｜十月廿六"><span class="num">23</span><span class="lunar">十月廿六</span></div>
+        <div class="day" title="2027-11-24｜星期三｜十月廿七" aria-label="2027-11-24｜星期三｜十月廿七"><span class="num">24</span><span class="lunar">十月廿七</span></div>
+        <div class="day" title="2027-11-25｜星期四｜十月廿八" aria-label="2027-11-25｜星期四｜十月廿八"><span class="num">25</span><span class="lunar">十月廿八</span></div>
+        <div class="day" title="2027-11-26｜星期五｜十月廿九" aria-label="2027-11-26｜星期五｜十月廿九"><span class="num">26</span><span class="lunar">十月廿九</span></div>
+        <div class="day" title="2027-11-27｜星期六｜十月三十" aria-label="2027-11-27｜星期六｜十月三十"><span class="num">27</span><span class="lunar">十月三十</span></div>
+        <div class="day sunday" title="2027-11-28｜星期日｜十一月初一｜Sunday" aria-label="2027-11-28｜星期日｜十一月初一｜Sunday"><span class="num">28</span><span class="lunar">十一月初一</span></div>
+        <div class="day" title="2027-11-29｜星期一｜十一月初二" aria-label="2027-11-29｜星期一｜十一月初二"><span class="num">29</span><span class="lunar">十一月初二</span></div>
+        <div class="day" title="2027-11-30｜星期二｜十一月初三" aria-label="2027-11-30｜星期二｜十一月初三"><span class="num">30</span><span class="lunar">十一月初三</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+
+      <section class="month" aria-labelledby="month-12">
+        <h3 id="month-12">12 月 <span>2027</span></h3>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="days" role="grid">
+        
+        
+        <div class="day" title="2027-12-01｜星期三｜十一月初四" aria-label="2027-12-01｜星期三｜十一月初四"><span class="num">1</span><span class="lunar">十一月初四</span></div>
+        <div class="day" title="2027-12-02｜星期四｜十一月初五" aria-label="2027-12-02｜星期四｜十一月初五"><span class="num">2</span><span class="lunar">十一月初五</span></div>
+        <div class="day" title="2027-12-03｜星期五｜十一月初六" aria-label="2027-12-03｜星期五｜十一月初六"><span class="num">3</span><span class="lunar">十一月初六</span></div>
+        <div class="day" title="2027-12-04｜星期六｜十一月初七" aria-label="2027-12-04｜星期六｜十一月初七"><span class="num">4</span><span class="lunar">十一月初七</span></div>
+        <div class="day sunday" title="2027-12-05｜星期日｜十一月初八｜Sunday" aria-label="2027-12-05｜星期日｜十一月初八｜Sunday"><span class="num">5</span><span class="lunar">十一月初八</span></div>
+        <div class="day" title="2027-12-06｜星期一｜十一月初九" aria-label="2027-12-06｜星期一｜十一月初九"><span class="num">6</span><span class="lunar">十一月初九</span></div>
+        <div class="day" title="2027-12-07｜星期二｜十一月初十" aria-label="2027-12-07｜星期二｜十一月初十"><span class="num">7</span><span class="lunar">十一月初十</span></div>
+        <div class="day" title="2027-12-08｜星期三｜十一月十一" aria-label="2027-12-08｜星期三｜十一月十一"><span class="num">8</span><span class="lunar">十一月十一</span></div>
+        <div class="day" title="2027-12-09｜星期四｜十一月十二" aria-label="2027-12-09｜星期四｜十一月十二"><span class="num">9</span><span class="lunar">十一月十二</span></div>
+        <div class="day" title="2027-12-10｜星期五｜十一月十三" aria-label="2027-12-10｜星期五｜十一月十三"><span class="num">10</span><span class="lunar">十一月十三</span></div>
+        <div class="day" title="2027-12-11｜星期六｜十一月十四" aria-label="2027-12-11｜星期六｜十一月十四"><span class="num">11</span><span class="lunar">十一月十四</span></div>
+        <div class="day sunday" title="2027-12-12｜星期日｜十一月十五｜Sunday" aria-label="2027-12-12｜星期日｜十一月十五｜Sunday"><span class="num">12</span><span class="lunar">十一月十五</span></div>
+        <div class="day" title="2027-12-13｜星期一｜十一月十六" aria-label="2027-12-13｜星期一｜十一月十六"><span class="num">13</span><span class="lunar">十一月十六</span></div>
+        <div class="day" title="2027-12-14｜星期二｜十一月十七" aria-label="2027-12-14｜星期二｜十一月十七"><span class="num">14</span><span class="lunar">十一月十七</span></div>
+        <div class="day" title="2027-12-15｜星期三｜十一月十八" aria-label="2027-12-15｜星期三｜十一月十八"><span class="num">15</span><span class="lunar">十一月十八</span></div>
+        <div class="day" title="2027-12-16｜星期四｜十一月十九" aria-label="2027-12-16｜星期四｜十一月十九"><span class="num">16</span><span class="lunar">十一月十九</span></div>
+        <div class="day" title="2027-12-17｜星期五｜十一月二十" aria-label="2027-12-17｜星期五｜十一月二十"><span class="num">17</span><span class="lunar">十一月二十</span></div>
+        <div class="day" title="2027-12-18｜星期六｜十一月廿一" aria-label="2027-12-18｜星期六｜十一月廿一"><span class="num">18</span><span class="lunar">十一月廿一</span></div>
+        <div class="day sunday" title="2027-12-19｜星期日｜十一月廿二｜Sunday" aria-label="2027-12-19｜星期日｜十一月廿二｜Sunday"><span class="num">19</span><span class="lunar">十一月廿二</span></div>
+        <div class="day" title="2027-12-20｜星期一｜十一月廿三" aria-label="2027-12-20｜星期一｜十一月廿三"><span class="num">20</span><span class="lunar">十一月廿三</span></div>
+        <div class="day" title="2027-12-21｜星期二｜十一月廿四" aria-label="2027-12-21｜星期二｜十一月廿四"><span class="num">21</span><span class="lunar">十一月廿四</span></div>
+        <div class="day" title="2027-12-22｜星期三｜十一月廿五" aria-label="2027-12-22｜星期三｜十一月廿五"><span class="num">22</span><span class="lunar">十一月廿五</span></div>
+        <div class="day" title="2027-12-23｜星期四｜十一月廿六" aria-label="2027-12-23｜星期四｜十一月廿六"><span class="num">23</span><span class="lunar">十一月廿六</span></div>
+        <div class="day" title="2027-12-24｜星期五｜十一月廿七" aria-label="2027-12-24｜星期五｜十一月廿七"><span class="num">24</span><span class="lunar">十一月廿七</span></div>
+        <div class="day public" title="2027-12-25｜星期六｜十一月廿八｜Christmas Day" aria-label="2027-12-25｜星期六｜十一月廿八｜Christmas Day"><span class="num">25</span><span class="lunar">十一月廿八</span><span class="badge">假</span></div>
+        <div class="day sunday" title="2027-12-26｜星期日｜十一月廿九｜Sunday" aria-label="2027-12-26｜星期日｜十一月廿九｜Sunday"><span class="num">26</span><span class="lunar">十一月廿九</span></div>
+        <div class="day public" title="2027-12-27｜星期一｜十一月三十｜First weekday after Christmas Day" aria-label="2027-12-27｜星期一｜十一月三十｜First weekday after Christmas Day"><span class="num">27</span><span class="lunar">十一月三十</span><span class="badge">假</span></div>
+        <div class="day" title="2027-12-28｜星期二｜十二月初一" aria-label="2027-12-28｜星期二｜十二月初一"><span class="num">28</span><span class="lunar">十二月初一</span></div>
+        <div class="day" title="2027-12-29｜星期三｜十二月初二" aria-label="2027-12-29｜星期三｜十二月初二"><span class="num">29</span><span class="lunar">十二月初二</span></div>
+        <div class="day" title="2027-12-30｜星期四｜十二月初三" aria-label="2027-12-30｜星期四｜十二月初三"><span class="num">30</span><span class="lunar">十二月初三</span></div>
+        <div class="day" title="2027-12-31｜星期五｜十二月初四" aria-label="2027-12-31｜星期五｜十二月初四"><span class="num">31</span><span class="lunar">十二月初四</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head">
+      <h2>2027 香港假期</h2>
+      <p>法定假期及主要農曆節日</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only" style="position:absolute;left:-9999px">2027 香港假期列表</caption>
+        <thead>
+          <tr>
+            <th scope="col">日期</th>
+            <th scope="col">星期</th>
+            <th scope="col">節假日</th>
+            <th scope="col">類別</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr><td class="date">2027 年 1 月 1 日</td><td class="wd">星期五</td><td class="name">New Year&#x27;s Day</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 2 月 6 日</td><td class="wd">星期六</td><td class="name">Lunar New Year&#x27;s Day</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 2 月 8 日</td><td class="wd">星期一</td><td class="name">Third day of Lunar New Year</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 2 月 9 日</td><td class="wd">星期二</td><td class="name">Fourth day of Lunar New Year</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 3 月 26 日</td><td class="wd">星期五</td><td class="name">Good Friday</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 3 月 27 日</td><td class="wd">星期六</td><td class="name">Day following Good Friday</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 3 月 29 日</td><td class="wd">星期一</td><td class="name">Easter Monday</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 4 月 5 日</td><td class="wd">星期一</td><td class="name">Ching Ming Festival</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 5 月 1 日</td><td class="wd">星期六</td><td class="name">Labour Day</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 5 月 13 日</td><td class="wd">星期四</td><td class="name">Birthday of the Buddha</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 6 月 9 日</td><td class="wd">星期三</td><td class="name">Tuen Ng Festival</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 7 月 1 日</td><td class="wd">星期四</td><td class="name">HKSAR Establishment Day</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 9 月 15 日</td><td class="wd">星期三</td><td class="name">Mid-Autumn Festival</td><td class="type">農曆節日（非法定假期）</td></tr>
+<tr><td class="date">2027 年 9 月 16 日</td><td class="wd">星期四</td><td class="name">Day following Mid-Autumn Festival</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 10 月 1 日</td><td class="wd">星期五</td><td class="name">National Day</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 10 月 8 日</td><td class="wd">星期五</td><td class="name">Chung Yeung Festival</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 12 月 25 日</td><td class="wd">星期六</td><td class="name">Christmas Day</td><td class="type">法定假期</td></tr>
+<tr><td class="date">2027 年 12 月 27 日</td><td class="wd">星期一</td><td class="name">First weekday after Christmas Day</td><td class="type">法定假期</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      <strong>附註：</strong>每個星期日亦屬公共假期；2027 年共有 52 個星期日。
+      指定法定假期共 17 個（不含星期日），加上星期日後，公共假期天數合計 69 天。
+      2027 年 1 月 1 日至 2 月 5 日仍屬 2026 農曆年，2 月 6 日起為 2027 農曆年。
+      中秋節（9 月 15 日）是農曆節日，法定假期是翌日 9 月 16 日。
+      資料來源：香港政府 2027 年一般假期公布；農曆日期由 lunardate 計算。如有官方更新，以政府公布為準。
+    </p>
+  </main>
+
+  <footer>
+    2027 年曆｜香港假期與農曆｜由 GitHub Pages 托管
+  </footer>
+</body>
+</html>
