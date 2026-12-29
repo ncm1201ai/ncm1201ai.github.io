@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>即時匯率比較</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+    header h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      margin-top: 0.9rem;
+    }
+    header p {
+      max-width: 640px;
+      margin: 0.9rem auto 0;
+      color: #dbeafe;
+      font-size: 1.02rem;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .status {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 0.45rem;
+      border-radius: 50%;
+      background: #94a3b8;
+      vertical-align: middle;
+    }
+    .status.ok::before { background: #16a34a; }
+    .status.error::before { background: #dc2626; }
+    button {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      border: 0;
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .stat .label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stat strong {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 0.25rem 0.35rem 0 0;
+    }
+    .stat .unit {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .calc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: #fcfdff;
+    }
+    .calc label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .calc input, .calc select {
+      font: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      min-width: 150px;
+    }
+    .calc input { max-width: 220px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    caption {
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 1rem 1.5rem 0.5rem;
+    }
+    th, td {
+      padding: 0.8rem 1.5rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      border-bottom: 1px solid #bfdbfe;
+    }
+    tbody tr + tr td { border-top: 1px solid var(--border); }
+    tbody tr:hover { background: #f8fbff; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .code { font-weight: 700; }
+    .name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    tr.strong-row td { background: #f1f5f9; font-weight: 600; }
+    td.strong { font-weight: 700; }
+    .note {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+    a.back {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← 工具入口</a>
+
+  <header>
+    <span class="kicker">Exchange Rates</span>
+    <h1>即時匯率比較</h1>
+    <p>以港元（HKD）與美元（USD）為基準，比較主要貨幣的匯率與換算。</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <span class="status" id="status">正在載入匯率…</span>
+      <button id="refresh" type="button">重新整理</button>
+    </div>
+
+    <div class="summary">
+      <div class="stat">
+        <span class="label">1 USD</span>
+        <strong id="usdHkd">—</strong>
+        <span class="unit">HKD</span>
+      </div>
+      <div class="stat">
+        <span class="label">1 HKD</span>
+        <strong id="hkdUsd">—</strong>
+        <span class="unit">USD</span>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="calc">
+        <div>
+          <label for="amount">金額</label>
+          <input id="amount" type="number" value="1" min="0" step="any">
+        </div>
+        <div>
+          <label for="base">基準貨幣</label>
+          <select id="base">
+            <option value="HKD">港元 HKD</option>
+            <option value="USD">美元 USD</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <caption>表格中的「你的金額」會跟上面嘅金額同基準貨幣即時換算。</caption>
+        <thead>
+          <tr>
+            <th scope="col">貨幣</th>
+            <th scope="col" class="num">1 USD =</th>
+            <th scope="col" class="num">1 HKD =</th>
+            <th scope="col" class="num" id="yourHeader">你的金額（HKD）</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="4">載入中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="note" id="source">
+      資料來源：ExchangeRate-API（open.er-api.com），每日更新；這是公開參考匯率，不是銀行即時報價，不適用於實際交易。
+    </p>
+  </main>
+
+  <footer>即時匯率比較｜由 GitHub Pages 托管</footer>
+
+  <script>
+    const CACHE_KEY = "rates-cache-v1";
+    const CURRENCIES = [
+      ["HKD", "港元"], ["USD", "美元"], ["EUR", "歐元"], ["GBP", "英磅"],
+      ["JPY", "日圓"], ["CNY", "人民幣"], ["CHF", "瑞士法郎"], ["CAD", "加拿大元"],
+      ["AUD", "澳元"], ["SGD", "新元"], ["INR", "印度盧比"], ["KRW", "韓圓"],
+      ["TWD", "臺幣"], ["NZD", "紐西蘭元"], ["SEK", "瑞典克朗"], ["NOK", "挪威克朗"],
+      ["DKK", "丹麥克朗"], ["PLN", "波蘭茲羅提"], ["ZAR", "南非蘭特"], ["TRY", "土耳其里拉"],
+      ["MXN", "墨西哥比索"], ["BRL", "巴西雷亞爾"]
+    ];
+
+    let rates = null;
+    let meta = null;
+
+    const statusEl = document.getElementById("status");
+    const tbody = document.getElementById("tbody");
+    const amountEl = document.getElementById("amount");
+    const baseEl = document.getElementById("base");
+    const yourHeader = document.getElementById("yourHeader");
+
+    function setStatus(text, state) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("ok", state === "ok");
+      statusEl.classList.toggle("error", state === "error");
+    }
+
+    function fmt(n, code) {
+      if (!Number.isFinite(n)) return "—";
+      const digits = (code === "JPY" || code === "KRW")
+        ? 0
+        : (code === "HKD" || code === "USD" ? 4 : 2);
+      return new Intl.NumberFormat("zh-Hant", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      }).format(n);
+    }
+
+    function formatApiTime(value) {
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return value || "—";
+      return d.toLocaleString("zh-Hant", {
+        timeZone: "Asia/Hong_Kong",
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function cacheGet() {
+      try {
+        return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function cacheSet(data, fetchedAt) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ data, fetchedAt }));
+      } catch (e) {
+        // 快取非必需，寫入失敗不影響頁面
+      }
+    }
+
+    function renderSummary() {
+      if (!rates || !rates.HKD) return;
+      document.getElementById("usdHkd").textContent = fmt(rates.HKD, "HKD");
+      document.getElementById("hkdUsd").textContent = fmt(1 / rates.HKD, "USD");
+    }
+
+    function renderTable() {
+      if (!rates) return;
+      const amount = parseFloat(amountEl.value);
+      const safeAmount = Number.isFinite(amount) ? amount : 0;
+      const base = baseEl.value;
+      const hkdPerUsd = rates.HKD;
+      yourHeader.textContent = `你的金額（${base}）`;
+
+      tbody.innerHTML = CURRENCIES.map(([code, name]) => {
+        const usd = rates[code];
+        if (!Number.isFinite(usd) || usd <= 0) {
+          return `<tr><td class="code">${code}</td><td colspan="3">暫無此貨幣資料</td></tr>`;
+        }
+        const hkd = usd / hkdPerUsd;
+        const your = base === "HKD" ? safeAmount * hkd : safeAmount * usd;
+        const strong = code === "HKD" || code === "USD";
+        return `<tr class="${strong ? "strong-row" : ""}">
+          <td><span class="code">${code}</span><span class="name">${name}</span></td>
+          <td class="num">${fmt(usd, code)}</td>
+          <td class="num">${fmt(hkd, code)}</td>
+          <td class="num strong">${fmt(your, code)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderTable();
+    }
+
+    async function load() {
+      setStatus("正在更新匯率…");
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (json.result !== "success") throw new Error("API 回傳錯誤");
+        if (!json.rates || !Number.isFinite(json.rates.HKD)) throw new Error("缺少 HKD 匯率");
+
+        rates = json.rates;
+        meta = json;
+        cacheSet({ rates, meta }, new Date());
+        renderAll();
+
+        const apiTime = formatApiTime(meta.time_last_update_utc);
+        const now = new Date().toLocaleTimeString("zh-Hant", {
+          timeZone: "Asia/Hong_Kong",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        setStatus(`數據更新：${apiTime}；本頁更新：${now}`, "ok");
+      } catch (err) {
+        const cached = cacheGet();
+        if (cached && cached.data && cached.data.rates && cached.data.rates.HKD) {
+          rates = cached.data.rates;
+          meta = cached.data.meta;
+          renderAll();
+          setStatus("無法即時更新，正在顯示快取（" +
+            new Date(cached.fetchedAt).toLocaleTimeString("zh-Hant") + "）", "error");
+        } else {
+          setStatus("載入失敗：" + err.message, "error");
+          tbody.innerHTML = `<tr><td colspan="4">無法載入匯率，請檢查網絡後按「重新整理」。</td></tr>`;
+        }
+      }
+    }
+
+    amountEl.addEventListener("input", renderTable);
+    baseEl.addEventListener("change", renderTable);
+    document.getElementById("refresh").addEventListener("click", load);
+
+    const cached = cacheGet();
+    if (cached && cached.data && cached.data.rates && cached.data.rates.HKD) {
+      rates = cached.data.rates;
+      meta = cached.data.meta;
+      renderAll();
+      setStatus("正在更新…（顯示快取，" +
+        new Date(cached.fetchedAt).toLocaleTimeString("zh-Hant") + "）");
+    } else {
+      setStatus("正在載入匯率…");
+    }
+
+    load();
+    setInterval(load, 30 * 60 * 1000);
+  </script>
+</body>
+</html>
