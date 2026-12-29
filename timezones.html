@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>時區比較</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+    header h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      margin-top: 0.9rem;
+    }
+    header p {
+      max-width: 640px;
+      margin: 0.9rem auto 0;
+      color: #dbeafe;
+      font-size: 1.02rem;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .utc {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .utc strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card.local {
+      border-color: #bfdbfe;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.10);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .city {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .region {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      white-space: nowrap;
+    }
+    .time {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .date {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta .strong {
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .diff {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .note {
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+    a.back {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← 工具入口</a>
+
+  <header>
+    <span class="kicker">Time Zones</span>
+    <h1>時區比較</h1>
+    <p>以香港為基準，即時比較以下地區的目前時間。會自動跟隨夏令時。</p>
+  </header>
+
+  <main>
+    <p class="utc">UTC <strong id="utc">--:--:--</strong></p>
+    <div class="grid" id="grid"></div>
+    <p class="note">「美國（東部）」與「紐約」使用同一時區；舊金山使用美國西部時間。時區與夏令時由瀏覽器的 IANA 資料即時計算。</p>
+  </main>
+
+  <footer>時區比較｜由 GitHub Pages 托管</footer>
+
+  <script>
+    const zones = [
+      { city: "香港", region: "Hong Kong · 本機", tz: "Asia/Hong_Kong", local: true },
+      { city: "倫敦", region: "London · UK", tz: "Europe/London" },
+      { city: "孟買", region: "Mumbai · India", tz: "Asia/Kolkata" },
+      { city: "美國", region: "United States · Eastern", tz: "America/New_York" },
+      { city: "紐約", region: "New York · USA", tz: "America/New_York" },
+      { city: "舊金山", region: "San Francisco · USA", tz: "America/Los_Angeles" },
+      { city: "波蘭", region: "Warsaw · Poland", tz: "Europe/Warsaw" }
+    ];
+
+    const grid = document.getElementById("grid");
+    const utcEl = document.getElementById("utc");
+
+    function fmt(date, tz, options) {
+      return new Intl.DateTimeFormat("zh-Hant", { timeZone: tz, ...options }).format(date);
+    }
+
+    function offsetMinutes(tz, date) {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        timeZoneName: "longOffset"
+      }).formatToParts(date);
+      const part = parts.find(p => p.type === "timeZoneName");
+      const m = part && part.value.match(/GMT([+-])(\d{2}):(\d{2})/);
+      if (!m) return 0;
+      return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3]));
+    }
+
+    function shortName(tz, date) {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        timeZoneName: "short"
+      }).formatToParts(date);
+      const part = parts.find(p => p.type === "timeZoneName");
+      return part ? part.value : "";
+    }
+
+    function formatOffset(minutes) {
+      const sign = minutes < 0 ? "-" : "+";
+      const abs = Math.abs(minutes);
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${sign}${h}:${String(m).padStart(2, "0")}`;
+    }
+
+    function buildCard(zone) {
+      const el = document.createElement("div");
+      el.className = "card" + (zone.local ? " local" : "");
+      el.dataset.tz = zone.tz;
+      el.innerHTML = `
+        <div class="card-head">
+          <div>
+            <span class="city">${zone.city}</span>
+            <span class="region">${zone.region}</span>
+          </div>
+          ${zone.local ? '<span class="badge">本機</span>' : ""}
+        </div>
+        <div class="time">--:--:--</div>
+        <div class="date">--</div>
+        <div class="meta">
+          <span>UTC <span class="strong offset">--:--</span></span>
+          <span><span class="strong abbr"></span></span>
+          <span class="diff"></span>
+        </div>
+      `;
+      return el;
+    }
+
+    function update() {
+      const now = new Date();
+      const hkOffset = offsetMinutes(zones[0].tz, now);
+
+      utcEl.textContent = fmt(now, "UTC", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+
+      document.querySelectorAll(".card").forEach(card => {
+        const tz = card.dataset.tz;
+        const offset = offsetMinutes(tz, now);
+        const diff = offset - hkOffset;
+        const diffEl = card.querySelector(".diff");
+
+        card.querySelector(".time").textContent = fmt(now, tz, {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        });
+        card.querySelector(".date").textContent = fmt(now, tz, {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+        card.querySelector(".offset").textContent = `UTC${formatOffset(offset)}`;
+        card.querySelector(".abbr").textContent = shortName(tz, now);
+
+        if (diff === 0) {
+          diffEl.textContent = "同香港時間";
+        } else {
+          const sign = diff > 0 ? "快" : "慢";
+          const abs = Math.abs(diff);
+          const h = Math.floor(abs / 60);
+          const m = abs % 60;
+          diffEl.textContent = `${sign}香港 ${h}小時${m ? " " + m + "分" : ""}`;
+        }
+      });
+    }
+
+    zones.forEach(zone => grid.appendChild(buildCard(zone)));
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
