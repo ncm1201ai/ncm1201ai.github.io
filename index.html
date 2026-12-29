@@ -1,24 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ncm1201ai</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的工具入口</title>
   <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1a1a1a; }
-    h1 { font-size: 1.8rem; }
-    a { color: #0b5fff; }
-    nav { margin-bottom: 2rem; }
-    nav a { margin-right: 1rem; }
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+    header h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: 0.01em; }
+    header p { max-width: 620px; margin: 1rem auto 0; color: #dbeafe; font-size: 1.05rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #bfdbfe; }
+    .card-top { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .tag { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); }
+    .tag.live { background: #d1fae5; color: #065f46; }
+    .tag.soon { background: #f1f5f9; color: #64748b; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .cta { display: inline-block; margin-top: 1.1rem; font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+    a.card:hover .cta { text-decoration: underline; }
+    .card.soon { background: #fbfcfe; border-style: dashed; }
+    .card.soon .cta { color: #94a3b8; }
+    .note { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: 12px; color: #1e3a8a; font-size: 0.95rem; }
+    footer { text-align: center; padding: 2rem 1rem 2.5rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); background: var(--surface); }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="page2.html">Page 2</a>
-    <a href="page3.html">Page 3</a>
-  </nav>
-  <h1>Hello 👋</h1>
-  <p>This is my GitHub Pages site. You can replace this text with your own content.</p>
+  <header>
+    <span class="eyebrow">My Tools</span>
+    <h1>我的工具入口</h1>
+    <p>這裡放置我常用的小工具與學習資源。點擊下方卡片，即可開啟對應的網頁。</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a class="card" href="pmp_renewal_guide.html">
+        <div class="card-top"><span class="tag live">上線中</span></div>
+        <h2>PMP 續證完全指南</h2>
+        <p>PMI 三年續證的 60 PDU 規則、人才金三角計算、CCRS 申報與繳費流程，以及推薦資源。</p>
+        <span class="cta">打開指南 →</span>
+      </a>
+
+      <div class="card soon">
+        <div class="card-top"><span class="tag soon">即將推出</span></div>
+        <h2>PDU 快速計算</h2>
+        <p>快速輸入已取得學分，立即看還差多少、還差哪一項。</p>
+        <span class="cta">備用中</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-top"><span class="tag soon">即將推出</span></div>
+        <h2>PMP 考試準備</h2>
+        <p>考試重點整理、模擬題與學習計畫。</p>
+        <span class="cta">備用中</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-top"><span class="tag soon">即將推出</span></div>
+        <h2>其他工具</h2>
+        <p>更多小工具上線後會放在這裡。</p>
+        <span class="cta">備用中</span>
+      </div>
+    </div>
+
+    <p class="note">新工具上線後會直接加在這裡。</p>
+  </main>
+
+  <footer>
+    我的工具入口｜由 GitHub Pages 托管
+  </footer>
 </body>
 </html>

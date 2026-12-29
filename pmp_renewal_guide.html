@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMP 續證完全指南｜程序、PDU 規定與推薦資源</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .backlink {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .backlink:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      color: #dbeafe;
+      font-size: 1.05rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    nav ul {
+      max-width: 1040px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    p { margin-bottom: 0.85rem; color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .highlight-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    .step-body strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      font-size: 1.05rem;
+    }
+
+    .step-body p { margin-bottom: 0; font-size: 0.95rem; }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      section { padding: 1.4rem; }
+    }
+
+    .input-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .input-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .calc-summary {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .progress-bar-wrap {
+      background: #dbeafe;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .status-list {
+      list-style: none;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .status-list li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ok { color: #047857; font-weight: 600; }
+    .no { color: #b91c1c; font-weight: 600; }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .resource-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tag.free { background: var(--accent-light); color: var(--accent); }
+    .tag.paid { background: var(--warn-light); color: var(--warn); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .callout {
+      background: var(--warn-light);
+      border-left: 4px solid var(--warn);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+      font-size: 0.94rem;
+      color: #78350f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="backlink" href="index.html">← 工具入口</a>
+    <h1>PMP 證照到期續證（Renewal）完全指南</h1>
+    <p>一次掌握 PMI 三年續證週期規定、60 PDU 計算結構、CCRS 申報與繳費流程，以及精選免費與高效 PDU 取得資源。</p>
+    <div class="badge-row">
+      <span class="badge">認證週期：每 3 年一次</span>
+      <span class="badge">總需求：60 PDU</span>
+      <span class="badge">核心架構：PMI Talent Triangle®</span>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#overview">續證總覽</a></li>
+      <li><a href="#pdu-rules">PDU 規定與模擬器</a></li>
+      <li><a href="#steps">續證程序</a></li>
+      <li><a href="#resources">推薦資源</a></li>
+      <li><a href="#fees">費用與注意事項</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 1. Overview -->
+    <section id="overview">
+      <h2>一、PMP 續證核心規定總覽</h2>
+      <p>為維持 PMP（Project Management Professional）認證有效，持證者必須在每一個 3 年認證週期內，透過持續學習與專業回饋累積滿 60 個 PDU（Professional Development Units），並在 PMI 系統完成申報與續證繳費。</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="highlight-num">60 PDU</div>
+          <div class="card-title">三年累積總學分</div>
+          <p>每 1 小時符合資格的學習或專業活動通常可折算為 1 PDU。</p>
+        </div>
+        <div class="card">
+          <div class="highlight-num">≥ 35 PDU</div>
+          <div class="card-title">教育類（Education）</div>
+          <p>必須對應 PMI 人才金三角三大範疇，每一範疇至少取得 8 PDU，無上限（可全數 60 PDU 皆來自教育類）。</p>
+        </div>
+        <div class="card">
+          <div class="highlight-num">≤ 25 PDU</div>
+          <div class="card-title">回饋專業（Giving Back）</div>
+          <p>屬於選修加分項，涵蓋在職實務（上限 8 PDU）、演講、撰寫文章與擔任志工。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PDU Rules & Interactive Calculator -->
+    <section id="pdu-rules">
+      <h2>二、PDU 結構與互動式達標計算器</h2>
+      <p>教育類 PDU 必須符合 <strong>PMI Talent Triangle®（人才金三角）</strong> 的三個維度：<strong>工作方式（Ways of Working）</strong>、<strong>影響力技能（Power Skills）</strong> 與 <strong>商業敏銳度（Business Acumen）</strong>，各自至少需達 8 PDU。</p>
+
+      <div class="calc-grid">
+        <div>
+          <div class="input-group">
+            <label><span>工作方式（Ways of Working，至少 8）</span><span id="val-wow">8</span></label>
+            <input type="range" id="in-wow" min="0" max="30" value="8" />
+          </div>
+          <div class="input-group">
+            <label><span>影響力技能（Power Skills，至少 8）</span><span id="val-ps">8</span></label>
+            <input type="range" id="in-ps" min="0" max="30" value="8" />
+          </div>
+          <div class="input-group">
+            <label><span>商業敏銳度（Business Acumen，至少 8）</span><span id="val-ba">8</span></label>
+            <input type="range" id="in-ba" min="0" max="30" value="8" />
+          </div>
+          <div class="input-group">
+            <label><span>其他教育類 PDU（跨任一金三角範疇）</span><span id="val-edu">16</span></label>
+            <input type="range" id="in-edu" min="0" max="36" value="16" />
+          </div>
+          <div class="input-group">
+            <label><span>回饋專業（Giving Back，上限 25）</span><span id="val-gb">8</span></label>
+            <input type="range" id="in-gb" min="0" max="25" value="8" />
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <div style="font-weight:700; color:var(--primary-dark);">目前模擬總計</div>
+            <div class="highlight-num"><span id="total-pdu">48</span> / 60 PDU</div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <ul class="status-list" id="status-list"></ul>
+          </div>
+          <div id="final-verdict" style="margin-top:1rem; padding:0.75rem; border-radius:8px; font-weight:700; text-align:center;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Renewal Steps -->
+    <section id="steps">
+      <h2>三、PMP 續證完整程序（4 大步驟）</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>在 3 年週期內累積 60 PDU</strong>
+            <p>透過線上研討會、課程、Podcast、閱讀或專案管理實務累積學分，並保留課程結業證書或學習紀錄，以備 PMI 隨機抽查（Audit）。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>於 CCRS 系統申報 PDU</strong>
+            <p>登入 PMI 繼續認證需求系統（ccrs.pmi.org）點選「Report PDUs」。若觀看 PMI 官方或 ProjectManagement.com 的研討會，系統會自動入帳；其餘外部課程、Podcast 或在職實務則需手動填寫活動名稱、時數與對應的人才金三角分類。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>前往 myPMI Dashboard 發起續證並繳費</strong>
+            <p>當系統確認 60 PDU 與各項最低門檻皆達標後，myPMI 儀表板會顯示「Eligible to Renew」。點擊「Renew」進入結帳流程，同意 Certification Renewal Agreement 並以信用卡完成付款。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>確認續證生效與下載新證書</strong>
+            <p>付款完成後約 1 至 3 個工作天內生效，證照有效期將自動從原到期日起延長 3 年，並可於 myPMI 下載更新後的電子證書。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Recommended Resources -->
+    <section id="resources">
+      <h2>四、推薦 PDU 取得資源與方法</h2>
+      <p>可依照自身預算與時間彈性，混搭免費資源與結構化課程來輕鬆湊滿 60 PDU：</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部資源</button>
+        <button class="filter-btn" data-filter="free">免費資源</button>
+        <button class="filter-btn" data-filter="paid">付費高效</button>
+        <button class="filter-btn" data-filter="giving">回饋專業</button>
+      </div>
+
+      <div class="grid-3" id="resource-grid">
+        <div class="resource-card" data-cat="free">
+          <div>
+            <div class="tags"><span class="tag free">免費 / 會員</span><span class="tag">自動申報</span></div>
+            <h3>PMI / ProjectManagement.com 線上研討會</h3>
+            <p>官方隨選影音庫涵蓋 AI 專案管理、敏捷與領導力。登入 PMI 帳號觀看完成後，PDU 通常會自動同步至 CCRS，免去手動申報麻煩。</p>
+          </div>
+        </div>
+
+        <div class="resource-card" data-cat="free">
+          <div>
+            <div class="tags"><span class="tag free">免費</span><span class="tag">手動申報</span></div>
+            <h3>專案管理 Podcast</h3>
+            <p>推薦《The Project Management Podcast》與《Manage This》。屬於「Online or Digital Media」類別，適合通勤收聽，聽滿時數後至 CCRS 手動申報。</p>
+          </div>
+        </div>
+
+        <div class="resource-card" data-cat="free">
+          <div>
+            <div class="tags"><span class="tag free">免費 / 低成本</span><span class="tag">手動申報</span></div>
+            <h3>專業書籍與文章閱讀</h3>
+            <p>閱讀《PMBOK® Guide》、敏捷實務指南、商業策略或溝通領導類書籍，1 小時閱讀可申報 1 PDU，建議簡單記錄書名與閱讀筆記。</p>
+          </div>
+        </div>
+
+        <div class="resource-card" data-cat="paid">
+          <div>
+            <div class="tags"><span class="tag paid">付費</span><span class="tag">彈性學習</span></div>
+            <h3>Coursera / Udemy / LinkedIn Learning</h3>
+            <p>選修專案管理、數據分析、Generative AI 應用或商業分析課程。完成後可憑完課證明於 CCRS 申報，兼顧職涯技能升級。</p>
+          </div>
+        </div>
+
+        <div class="resource-card" data-cat="paid">
+          <div>
+            <div class="tags"><span class="tag paid">付費</span><span class="tag">快速達標</span></div>
+            <h3>PMI ATP 授權機構 60 PDU 套裝課程</h3>
+            <p>若證照即將到期且時間緊迫，可購買授權培訓機構（ATP）專為續證設計的 60 PDU 組合包，直接幫你配好人才金三角三個維度的學分。</p>
+          </div>
+        </div>
+
+        <div class="resource-card" data-cat="giving">
+          <div>
+            <div class="tags"><span class="tag free">免費</span><span class="tag">回饋專業</span></div>
+            <h3>在職實務與分會志工（如 PMI HK Chapter）</h3>
+            <p>只要目前從事專案管理相關工作，每個週期最高可直接申報 8 PDU；另可透過參與分會講座、演講或擔任志工累積最多共 25 PDU。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Fees & FAQ -->
+    <section id="fees">
+      <h2>五、續證費用、結轉規則與過期處理</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>PMI 會員（Member）</th>
+            <th>非會員（Non-Member）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PMP 續證費用（參考標準）</strong></td>
+            <td>約 US$60</td>
+            <td>約 US$150</td>
+          </tr>
+          <tr>
+            <td><strong>重要提醒</strong></td>
+            <td colspan="2">PMI 最新 CCR Handbook 指出實際費用會依會員資格與地區定價（Regional Pricing）調整，請以 myPMI 結帳畫面顯示金額為準。此外，PMI 會員年費與 PMP 續證費為兩筆獨立費用，續繳會員並不會自動完成 PMP 續證。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>三大必知規則提醒：</strong><br />
+        1. <strong>超額 PDU 結轉（Carryover）：</strong> 若在認證週期的<strong>第 3 年</strong>取得超過 60 個 PDU，最多可將 <strong>20 個</strong> 多餘的 PDU 結轉至下一個 3 年週期。<br />
+        2. <strong>過期與暫停期（Suspension）：</strong> 若未在到期日前完成續證，證照會進入為期 1 年的「暫停（Suspended）」狀態；期間內仍可補齊 PDU 並繳費恢復資格。若超過暫停期仍未完成，證照將永久失效，必須重新報考 PMP。<br />
+        3. <strong>保留佐證文件：</strong> 手動申報的課程、閱讀或工作經驗請妥善保存證明至少 18 個月，以防系統隨機抽查。
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PMP 續證資訊整理指南｜實際規定與費用請以 PMI 官方網站（pmi.org）及 myPMI 系統最新公告為準。
+  </footer>
+
+  <script>
+    const inputs = {
+      wow: document.getElementById('in-wow'),
+      ps: document.getElementById('in-ps'),
+      ba: document.getElementById('in-ba'),
+      edu: document.getElementById('in-edu'),
+      gb: document.getElementById('in-gb')
+    };
+
+    function updateCalc() {
+      const wow = +inputs.wow.value;
+      const ps = +inputs.ps.value;
+      const ba = +inputs.ba.value;
+      const eduExtra = +inputs.edu.value;
+      const gb = +inputs.gb.value;
+
+      document.getElementById('val-wow').textContent = wow;
+      document.getElementById('val-ps').textContent = ps;
+      document.getElementById('val-ba').textContent = ba;
+      document.getElementById('val-edu').textContent = eduExtra;
+      document.getElementById('val-gb').textContent = gb;
+
+      const totalEdu = wow + ps + ba + eduExtra;
+      const total = totalEdu + gb;
+      document.getElementById('total-pdu').textContent = total;
+
+      const pct = Math.min(100, Math.round((total / 60) * 100));
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      const checks = [
+        { ok: total >= 60, text: `總 PDU 達標（${total} / 60）` },
+        { ok: totalEdu >= 35, text: `教育類至少 35 PDU（目前 ${totalEdu}）` },
+        { ok: wow >= 8 && ps >= 8 && ba >= 8, text: `人才金三角各至少 8 PDU（${wow} / ${ps} / ${ba}）` },
+        { ok: gb <= 25, text: `回饋專業不超過 25 PDU（目前 ${gb}）` }
+      ];
+
+      const list = document.getElementById('status-list');
+      list.innerHTML = checks.map(c =>
+        `<li class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '✗'} ${c.text}</li>`
+      ).join('');
+
+      const allOk = checks.every(c => c.ok);
+      const verdict = document.getElementById('final-verdict');
+      if (allOk) {
+        verdict.textContent = '🎉 恭喜！已完全符合 PMP 續證資格';
+        verdict.style.background = '#d1fae5';
+        verdict.style.color = '#065f46';
+      } else {
+        verdict.textContent = '尚未達標，請補足上方標示 ✗ 的項目';
+        verdict.style.background = '#fee2e2';
+        verdict.style.color = '#991b1b';
+      }
+    }
+
+    Object.values(inputs).forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // Filter resources
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.resource-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
