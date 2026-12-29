@@ -290,7 +290,7 @@
           month: "short",
           day: "numeric"
         });
-        card.querySelector(".offset").textContent = `UTC${formatOffset(offset)}`;
+        card.querySelector(".offset").textContent = formatOffset(offset);
         card.querySelector(".abbr").textContent = shortName(tz, now);
 
         if (diff === 0) {
