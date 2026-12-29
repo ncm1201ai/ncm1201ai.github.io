@@ -246,7 +246,7 @@
         <span class="unit">HKD</span>
       </div>
       <div class="stat">
-        <span class="label">1 HKD</span>
+        <span class="label">100 HKD</span>
         <strong id="hkdUsd">—</strong>
         <span class="unit">USD</span>
       </div>
@@ -273,7 +273,7 @@
           <tr>
             <th scope="col">貨幣</th>
             <th scope="col" class="num">1 USD =</th>
-            <th scope="col" class="num">1 HKD =</th>
+            <th scope="col" class="num">100 HKD =</th>
             <th scope="col" class="num" id="yourHeader">你的金額（HKD）</th>
           </tr>
         </thead>
@@ -284,7 +284,7 @@
     </section>
 
     <p class="note" id="source">
-      資料來源：ExchangeRate-API（open.er-api.com），每日更新；這是公開參考匯率，不是銀行即時報價，不適用於實際交易。
+      資料來源：ExchangeRate-API（open.er-api.com），每日更新；為方便比較，1 HKD 改以 100 HKD 顯示，1 USD 保持不變。這是公開參考匯率，不是銀行即時報價，不適用於實際交易。
     </p>
   </main>
 
@@ -337,6 +337,15 @@
       });
     }
 
+    function pageTime() {
+      return new Date().toLocaleTimeString("zh-Hant", {
+        timeZone: "Asia/Hong_Kong",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
     function cacheGet() {
       try {
         return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
@@ -356,7 +365,7 @@
     function renderSummary() {
       if (!rates || !rates.HKD) return;
       document.getElementById("usdHkd").textContent = fmt(rates.HKD, "HKD");
-      document.getElementById("hkdUsd").textContent = fmt(1 / rates.HKD, "USD");
+      document.getElementById("hkdUsd").textContent = fmt((1 / rates.HKD) * 100, "USD");
     }
 
     function renderTable() {
@@ -372,13 +381,13 @@
         if (!Number.isFinite(usd) || usd <= 0) {
           return `<tr><td class="code">${code}</td><td colspan="3">暫無此貨幣資料</td></tr>`;
         }
-        const hkd = usd / hkdPerUsd;
-        const your = base === "HKD" ? safeAmount * hkd : safeAmount * usd;
+        const hkd100 = (usd / hkdPerUsd) * 100;
+        const your = base === "HKD" ? safeAmount * hkd100 : safeAmount * usd;
         const strong = code === "HKD" || code === "USD";
         return `<tr class="${strong ? "strong-row" : ""}">
           <td><span class="code">${code}</span><span class="name">${name}</span></td>
           <td class="num">${fmt(usd, code)}</td>
-          <td class="num">${fmt(hkd, code)}</td>
+          <td class="num">${fmt(hkd100, code)}</td>
           <td class="num strong">${fmt(your, code)}</td>
         </tr>`;
       }).join("");
@@ -390,7 +399,25 @@
     }
 
     async function load() {
-      setStatus("正在更新匯率…");
+      setStatus("正在載入匯率…");
+
+      try {
+        const res = await fetch("data/rates.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (!json.rates || !Number.isFinite(json.rates.HKD)) throw new Error("JSON 缺少 HKD");
+
+        rates = json.rates;
+        meta = { time_last_update_utc: json.updatedAt };
+        cacheSet({ rates, meta }, new Date());
+        renderAll();
+
+        setStatus(`數據更新：${formatApiTime(meta.time_last_update_utc)}（data/rates.json）；本頁更新：${pageTime()}`, "ok");
+        return;
+      } catch (e) {
+        // Fall back to the live API.
+      }
+
       try {
         const res = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -403,21 +430,14 @@
         cacheSet({ rates, meta }, new Date());
         renderAll();
 
-        const apiTime = formatApiTime(meta.time_last_update_utc);
-        const now = new Date().toLocaleTimeString("zh-Hant", {
-          timeZone: "Asia/Hong_Kong",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        });
-        setStatus(`數據更新：${apiTime}；本頁更新：${now}`, "ok");
+        setStatus(`即時 API：${formatApiTime(meta.time_last_update_utc)}；本頁更新：${pageTime()}`, "ok");
       } catch (err) {
         const cached = cacheGet();
         if (cached && cached.data && cached.data.rates && cached.data.rates.HKD) {
           rates = cached.data.rates;
           meta = cached.data.meta;
           renderAll();
-          setStatus("無法即時更新，正在顯示快取（" +
+          setStatus("無法更新，正在顯示快取（" +
             new Date(cached.fetchedAt).toLocaleTimeString("zh-Hant") + "）", "error");
         } else {
           setStatus("載入失敗：" + err.message, "error");
@@ -429,17 +449,6 @@
     amountEl.addEventListener("input", renderTable);
     baseEl.addEventListener("change", renderTable);
     document.getElementById("refresh").addEventListener("click", load);
-
-    const cached = cacheGet();
-    if (cached && cached.data && cached.data.rates && cached.data.rates.HKD) {
-      rates = cached.data.rates;
-      meta = cached.data.meta;
-      renderAll();
-      setStatus("正在更新…（顯示快取，" +
-        new Date(cached.fetchedAt).toLocaleTimeString("zh-Hant") + "）");
-    } else {
-      setStatus("正在載入匯率…");
-    }
 
     load();
     setInterval(load, 30 * 60 * 1000);
