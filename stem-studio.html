@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本地音樂分軌</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-pale: #f0fdfa;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #5b6472;
+      --border: #dbe2e8;
+      --radius: 20px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(20, 184, 166, 0.16), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
+    header { text-align: center; margin-bottom: 28px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 11px;
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: -0.03em; margin: 14px 0 10px; }
+    header p { max-width: 680px; margin: 0 auto; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-top: 18px;
+    }
+    .card h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); }
+    .hero-card { text-align: center; background: linear-gradient(180deg, #ffffff, #f8fafc); }
+    .open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .open:hover { background: var(--primary-dark); }
+    .small { font-size: 0.86rem; margin-top: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 18px; }
+    .grid .card { margin-top: 0; }
+    .grid h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .note {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--primary-pale);
+      border: 1px solid #99f6e4;
+      border-radius: 16px;
+      color: #115e59;
+    }
+    .note h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .back { display: inline-block; margin-top: 24px; color: var(--primary); font-weight: 700; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    footer { text-align: center; margin-top: 36px; color: var(--muted); font-size: 0.82rem; }
+    @media (max-width: 600px) {
+      .wrap { padding: 30px 16px 48px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="pill">只在你嘅 Mac 運行</span>
+      <h1>本地音樂分軌</h1>
+      <p>上傳音訊或影片，系統會分成人聲、鼓、貝斯、其他，最後下載 MP3 或 ZIP。檔案唔會傳到網站。</p>
+    </header>
+
+    <section class="card hero-card">
+      <h2>開啟本地版</h2>
+      <p>按下去會開 http://127.0.0.1:8765 — 你嘅 Mac 自己嘅本地位址。</p>
+      <a class="open" href="http://127.0.0.1:8765">開啟本地版</a>
+      <p class="small">如果唔開到：喺你嘅 Mac 找到 <strong>stem-studio</strong> 資料夾，雙擊 <strong>start.command</strong>，等 2 秒，再按一次。</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h3>點咩會發生</h3>
+        <p>上傳檔案 → 看到檔案長度同預計時間 → 按「開始分軌」→ 等四條音軌好 → 下載 MP3 或 ZIP。唔想開始的話，可以按「取消」。</p>
+      </section>
+      <section class="card">
+        <h3>預計時間</h3>
+        <p>2–4 秒音訊約 15–20 秒；20 秒約 1–2 分鐘；較長歌曲慢多。預計只供參考，會隨 CPU 負載改變。最長接受 10 分鐘。</p>
+      </section>
+      <section class="card">
+        <h3>私隱</h3>
+        <p>音訊/影片只喺你嘅 Mac 處理，不會上傳 GitHub、GitHub Pages 或者任何伺服器。呢個網頁只係入口。</p>
+      </section>
+    </div>
+
+    <section class="note">
+      <h2>點解唔直接擺喺 GitHub Pages？</h2>
+      <p>GitHub Pages 只擺靜態網頁，唔可以跑 Python 或者 stem-fission 模型。真正分軌要喺你本機（或者一台有計算能力的伺服器）跑。呢個頁面係入口，唔係運算引擎；所以工具仍然只供你自己用，唔會公开。</p>
+    </section>
+
+    <p class="small" style="margin-top:18px;">只上傳你自己有權限嘅音樂/影片；呢個工具唔接受 YouTube 連結。</p>
+    <a class="back" href="index.html">← 返回工具入口</a>
+
+    <footer>本地音樂分軌｜GitHub Pages 只擺入口</footer>
+  </div>
+</body>
+</html>
