@@ -3,143 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="每日國際新聞與財經新聞摘要，附可靠來源與文內引註。">
+  <meta name="description" content="國際、香港及財經新聞摘要，按日期整理，今日更新置頂，附可靠來源與文內引註。">
   <title>每日新聞摘要</title>
-  <style>
-
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-light: #eff6ff;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 3.5rem 1.5rem 3rem;
-      text-align: center;
-    }
-    header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
-    header p { max-width: 620px; margin: 0.75rem auto 0; color: #dbeafe; }
-    main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    h2 { font-size: 1.4rem; color: var(--primary-dark); margin: 2rem 0 1rem; }
-    h2:first-of-type { margin-top: 0; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
-    .card-top { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-    .date { font-size: 0.8rem; color: var(--muted); align-self: center; }
-    .card h2 { font-size: 1.1rem; color: var(--text); margin: 0; line-height: 1.45; }
-    .empty { color: var(--muted); }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 2.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-  </style>
   <link rel="stylesheet" href="/mobile-readability.css?v=7">
+  <link rel="stylesheet" href="news.css?v=1">
 </head>
 <body>
-  <header>
-    <span class="kicker">Daily Briefings</span>
-    <h1>每日新聞摘要</h1>
-    <p>國際新聞、財經新聞與香港新聞，由 Hermes 每日整理，附可靠來源與文內引註。</p>
-  </header>
+<header><div class="header-inner"><span class="kicker">Daily Briefings</span><h1>每日新聞摘要</h1><p>國際、香港及財經新聞，由 Hermes 每日整理，附可靠來源與文內引註。</p></div></header>
   <main>
-<h2>國際新聞</h2>
-    <div class="grid">
-<a class="card" href="2027-01-02-international.html">
-        <div class="card-top"><span class="tag">國際新聞</span><span class="date">2027年1月2日</span></div>
-        <h2>國際新聞摘要｜2027年1月2日 13:50（香港時間）</h2>
-      </a>
-<a class="card" href="2027-01-01-international.html">
-        <div class="card-top"><span class="tag">國際新聞</span><span class="date">2027年1月1日</span></div>
-        <h2>國際新聞摘要｜2027年1月1日 08:30（香港時間）</h2>
-      </a>
-<a class="card" href="2026-12-31-international.html">
-        <div class="card-top"><span class="tag">國際新聞</span><span class="date">2026年12月31日</span></div>
-        <h2>國際新聞摘要｜2026年12月31日 15:19（香港時間）</h2>
-      </a>
-<a class="card" href="2026-12-30-international.html">
-        <div class="card-top"><span class="tag">國際新聞</span><span class="date">2026年12月30日</span></div>
-        <h2>國際新聞摘要｜2026年12月30日 08:30（香港時間）</h2>
-      </a>
-<a class="card" href="2026-12-29-international.html">
-        <div class="card-top"><span class="tag">國際新聞</span><span class="date">2026年12月29日</span></div>
-        <h2>國際新聞摘要｜2026年12月29日 14:00（香港時間）</h2>
-      </a>
-    </div>
-<h2>香港新聞</h2>
-    <div class="grid">
-<a class="card" href="2027-01-02-hong-kong.html">
-        <div class="card-top"><span class="tag">香港新聞</span><span class="date">2027年1月2日</span></div>
-        <h2>香港新聞摘要｜2027年1月2日 17:15（香港時間）</h2>
-      </a>
-    </div>
-<h2>財經新聞</h2>
-    <div class="grid">
-<a class="card" href="2027-01-02-finance.html">
-        <div class="card-top"><span class="tag">財經新聞</span><span class="date">2027年1月2日</span></div>
-        <h2>國際及香港財經新聞摘要｜2027年1月2日 13:50（香港時間）</h2>
-      </a>
-<a class="card" href="2027-01-01-finance.html">
-        <div class="card-top"><span class="tag">財經新聞</span><span class="date">2027年1月1日</span></div>
-        <h2>國際及香港財經新聞摘要｜2027年1月1日 08:35（香港時間）</h2>
-      </a>
-<a class="card" href="2026-12-31-finance.html">
-        <div class="card-top"><span class="tag">財經新聞</span><span class="date">2026年12月31日</span></div>
-        <h2>國際及香港財經新聞摘要｜2026年12月31日 10:52（香港時間）</h2>
-      </a>
-<a class="card" href="2026-12-30-finance.html">
-        <div class="card-top"><span class="tag">財經新聞</span><span class="date">2026年12月30日</span></div>
-        <h2>國際及香港財經新聞摘要｜2026年12月30日 08:35（香港時間）</h2>
-      </a>
-<a class="card" href="2026-12-29-finance.html">
-        <div class="card-top"><span class="tag">財經新聞</span><span class="date">2026年12月29日</span></div>
-        <h2>國際及香港財經新聞 · 2026年12月29日 08:35（香港時間）</h2>
-      </a>
-    </div>
+<section class="pinned" aria-labelledby="pinned-title"><div class="section-head"><span class="pin-icon" aria-hidden="true">📌</span><h2 id="pinned-title">今日更新</h2><span class="pill">2027年1月2日（星期六）</span></div><div class="pinned-grid"><a class="pinned-card" href="2027-01-02-hong-kong.html">
+  <span class="pin-top"><span class="pin-topic">🇭🇰 香港新聞</span><span class="pin-time">17:15</span></span>
+  <span class="pin-title">香港新聞摘要｜2027年1月2日 17:15（香港時間）</span>
+</a><a class="pinned-card" href="2027-01-02-finance.html">
+  <span class="pin-top"><span class="pin-topic">💰 財經新聞</span><span class="pin-time">13:50</span></span>
+  <span class="pin-title">財經新聞摘要｜2027年1月2日 13:50（香港時間）</span>
+</a><a class="pinned-card" href="2027-01-02-international.html">
+  <span class="pin-top"><span class="pin-topic">🌍 國際新聞</span><span class="pin-time">13:50</span></span>
+  <span class="pin-title">國際新聞摘要｜2027年1月2日 13:50（香港時間）</span>
+</a></div></section><section class="topics-section" aria-labelledby="topics-title"><div class="section-head"><h2 id="topics-title">主題</h2><span class="pill">按主題瀏覽</span></div><nav class="topics" aria-label="新聞主題"><a class="topic-card" href="international.html"><span class="topic-icon" aria-hidden="true">🌍</span><span class="topic-text"><strong>國際新聞</strong><small>全球地緣政治、衝突與人道危機、外交、經濟及重大災害。</small></span><span class="topic-count">5 則</span></a><a class="topic-card" href="finance.html"><span class="topic-icon" aria-hidden="true">💰</span><span class="topic-text"><strong>財經新聞</strong><small>市場、利率、通脹、企業產業及香港經濟動向。</small></span><span class="topic-count">5 則</span></a><a class="topic-card" href="hong-kong.html"><span class="topic-icon" aria-hidden="true">🇭🇰</span><span class="topic-text"><strong>香港新聞</strong><small>香港政治、經濟、社會、司法、政策、交通及民生。</small></span><span class="topic-count">1 則</span></a></nav></section><section class="dates-section" aria-labelledby="dates-title"><div class="section-head"><h2 id="dates-title">按日期瀏覽</h2><span class="pill">最新在上</span></div><article class="day-group"><div class="day-head"><h2>2027年1月2日（星期六）</h2><span>3 則更新</span></div><div class="grid"><a class="card" href="2027-01-02-hong-kong.html">
+  <div class="card-top"><span class="tag">🇭🇰 香港新聞</span><span class="time">17:15</span></div>
+  <h2>香港新聞摘要｜2027年1月2日 17:15（香港時間）</h2>
+</a><a class="card" href="2027-01-02-finance.html">
+  <div class="card-top"><span class="tag">💰 財經新聞</span><span class="time">13:50</span></div>
+  <h2>財經新聞摘要｜2027年1月2日 13:50（香港時間）</h2>
+</a><a class="card" href="2027-01-02-international.html">
+  <div class="card-top"><span class="tag">🌍 國際新聞</span><span class="time">13:50</span></div>
+  <h2>國際新聞摘要｜2027年1月2日 13:50（香港時間）</h2>
+</a></div></article><article class="day-group"><div class="day-head"><h2>2027年1月1日（星期五）</h2><span>2 則更新</span></div><div class="grid"><a class="card" href="2027-01-01-finance.html">
+  <div class="card-top"><span class="tag">💰 財經新聞</span><span class="time">08:35</span></div>
+  <h2>財經新聞摘要｜2027年1月1日 08:35（香港時間）</h2>
+</a><a class="card" href="2027-01-01-international.html">
+  <div class="card-top"><span class="tag">🌍 國際新聞</span><span class="time">08:30</span></div>
+  <h2>國際新聞摘要｜2027年1月1日 08:30（香港時間）</h2>
+</a></div></article><article class="day-group"><div class="day-head"><h2>2026年12月31日（星期四）</h2><span>2 則更新</span></div><div class="grid"><a class="card" href="2026-12-31-international.html">
+  <div class="card-top"><span class="tag">🌍 國際新聞</span><span class="time">15:19</span></div>
+  <h2>國際新聞摘要｜2026年12月31日 15:19（香港時間）</h2>
+</a><a class="card" href="2026-12-31-finance.html">
+  <div class="card-top"><span class="tag">💰 財經新聞</span><span class="time">10:52</span></div>
+  <h2>財經新聞摘要｜2026年12月31日 10:52（香港時間）</h2>
+</a></div></article><article class="day-group"><div class="day-head"><h2>2026年12月30日（星期三）</h2><span>2 則更新</span></div><div class="grid"><a class="card" href="2026-12-30-finance.html">
+  <div class="card-top"><span class="tag">💰 財經新聞</span><span class="time">08:35</span></div>
+  <h2>財經新聞摘要｜2026年12月30日 08:35（香港時間）</h2>
+</a><a class="card" href="2026-12-30-international.html">
+  <div class="card-top"><span class="tag">🌍 國際新聞</span><span class="time">08:30</span></div>
+  <h2>國際新聞摘要｜2026年12月30日 08:30（香港時間）</h2>
+</a></div></article><article class="day-group"><div class="day-head"><h2>2026年12月29日（星期二）</h2><span>2 則更新</span></div><div class="grid"><a class="card" href="2026-12-29-international.html">
+  <div class="card-top"><span class="tag">🌍 國際新聞</span><span class="time">14:00</span></div>
+  <h2>國際新聞摘要｜2026年12月29日 14:00（香港時間）</h2>
+</a><a class="card" href="2026-12-29-finance.html">
+  <div class="card-top"><span class="tag">💰 財經新聞</span><span class="time">08:35</span></div>
+  <h2>國際及香港財經新聞 · 2026年12月29日 08:35（香港時間）</h2>
+</a></div></article></section>
   </main>
   <footer>
-    最後更新：2027年1月2日（香港時間）｜<a href="../index.html" style="color:#1d4ed8;text-decoration:none;font-weight:600;">← 工具入口</a>
+    最後更新：2027年1月2日（香港時間）｜<a href="../index.html">← 工具入口</a>
   </footer>
 </body>
 </html>
