@@ -1,0 +1,279 @@
+/* Mobile readability pass
+   Loaded after each page's own styles so these overrides win on narrow screens.
+   Only changes below 700px; desktop layouts stay as they are. */
+@media (max-width: 700px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* Reading rhythm */
+  p,
+  li,
+  blockquote,
+  dd,
+  dt {
+    overflow-wrap: break-word;
+  }
+  p {
+    margin-bottom: 1rem;
+  }
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+  h2 {
+    font-size: clamp(1.3rem, 5.5vw, 1.7rem);
+  }
+  h3 {
+    font-size: clamp(1.12rem, 4.5vw, 1.35rem);
+  }
+
+  /* Links: keep them obvious, without making every card look like a paragraph */
+  p a,
+  li a,
+  blockquote a,
+  .note a,
+  .src a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .back,
+  .backlink,
+  a.back,
+  a.card {
+    text-underline-offset: 2px;
+  }
+
+  /* Controls: bigger tap targets, 16px inputs so iOS doesn't zoom */
+  button,
+  .btn,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  button,
+  .btn {
+    padding: 0.7rem 1rem;
+  }
+  input,
+  select,
+  textarea {
+    padding: 0.65rem 0.75rem;
+  }
+  .back,
+  .backlink,
+  a.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  /* Spacious cards and sections */
+  .card,
+  .stat,
+  section,
+  .month {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .card p,
+  .card li,
+  .stat {
+    font-size: 1rem;
+  }
+  .card h2,
+  .card h3 {
+    line-height: 1.4;
+  }
+
+  /* Media never forces a horizontal scrollbar */
+  img,
+  video,
+  svg,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Tables: readable type, scroll only when the columns genuinely need it */
+  table {
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    padding: 0.7rem 0.8rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .table-wrap table {
+    min-width: 520px;
+  }
+
+  /* Long-form news pages */
+  main {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+  }
+  .note,
+  .src,
+  footer {
+    font-size: 0.95rem;
+  }
+  .note {
+    line-height: 1.7;
+  }
+  .cite {
+    font-size: 0.72em;
+  }
+
+  /* Tool index */
+  .grid {
+    gap: 1.125rem;
+  }
+  .card {
+    padding: 1.35rem;
+  }
+  .card h2 {
+    font-size: 1.25rem;
+  }
+  .card p {
+    font-size: 1rem;
+  }
+  .cta {
+    font-size: 1rem;
+  }
+
+  /* Rates calculator: stack the two fields for thumbs */
+  .calc {
+    align-items: stretch;
+    padding: 1rem;
+  }
+  .calc > div {
+    flex: 1 1 100%;
+  }
+  .calc input,
+  .calc select {
+    width: 100%;
+    max-width: none;
+  }
+  .stat strong {
+    font-size: 1.8rem;
+  }
+
+  /* Time zones */
+  .card {
+    padding: 1.25rem;
+  }
+  .time {
+    font-size: 2.2rem;
+  }
+  .meta {
+    font-size: 0.9rem;
+  }
+
+  /* Stem studio */
+  .wrap {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .card {
+    padding: 1.35rem;
+  }
+  .small,
+  .note {
+    font-size: 0.95rem;
+  }
+  .open {
+    min-height: 48px;
+    padding: 0.85rem 1.4rem;
+  }
+
+  /* Calendar: day cells need to be legible, not just fitted */
+  .weekdays span {
+    font-size: 0.75rem;
+  }
+  .day {
+    min-height: 58px;
+    padding: 4px 5px;
+  }
+  .day .num {
+    font-size: 0.95rem;
+  }
+  .day .lunar {
+    font-size: 0.68rem;
+    white-space: normal;
+  }
+  .day .badge {
+    font-size: 0.6rem;
+    padding: 3px 5px;
+  }
+
+  /* Minesweeper: larger controls and touch-friendly cells */
+  .app {
+    padding: 16px;
+  }
+  .header h1,
+  h1 {
+    font-size: 1.45rem;
+  }
+  button,
+  select,
+  input {
+    min-height: 42px;
+    font-size: 16px;
+  }
+  .cell {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .status-bar {
+    padding: 12px 14px;
+  }
+  .counter {
+    font-size: 24px;
+  }
+  .footer {
+    font-size: 14px;
+  }
+}
+
+/* Very small screens: keep the reading size, tighten only the gutters */
+@media (max-width: 380px) {
+  body {
+    font-size: 16.5px;
+  }
+  .card,
+  .stat,
+  section,
+  .month {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .day {
+    min-height: 54px;
+  }
+}
